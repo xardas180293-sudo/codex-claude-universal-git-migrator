@@ -32,7 +32,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~
 
-The jade dragon, hero, process diagrams and social preview originate in SVG artwork generated for this project by Claude using a Python drawing script without an image reference. Codex adapted the layouts for smaller screens and rendered the PNGs. The repository retains the vector sources. The original lettering uses outlines from Grenze and Hanken Grotesk (SIL Open Font License 1.1). The Windows demonstration renders selected command output from a synthetic project in Ubuntu Mono (Ubuntu Font Licence 1.0). Earlier recordings used DejaVu Sans Mono. No font files are distributed.
+Thomas Duringer of Draconis Labs supplied the V2 gold dragon banners in English and German and the linked architecture diagram. The mobile banners and social preview use the same artwork. The repository retains the original SVGs and the public credits embedded in the SVG and PNG files. The GitHub mark belongs to GitHub.
+
+Claude generated the process diagrams for this project with a Python drawing script. Codex adapted those diagrams for smaller screens and rendered the PNGs. The original lettering uses outlines from Grenze and Hanken Grotesk (SIL Open Font License 1.1). The Windows demonstration renders selected command output from a synthetic project in Ubuntu Mono (Ubuntu Font Licence 1.0). Earlier recordings used DejaVu Sans Mono. No font files are distributed.
 
 Universal Migration MegaHub is an independent Draconis Labs project. Names including Anthropic, OpenAI, Google, Cursor, GitHub, Docker and PostgreSQL identify tools or platforms. Their owners have no implied affiliation with or endorsement of this project.
 
