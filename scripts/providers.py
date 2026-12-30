@@ -1,0 +1,57 @@
+# Local native distribution bindings. Relative asset names only.
+# txcript 0.14.4 published from c545075461a45edf609a252b8be932ad3a6c5052
+# pass-the-thread d690ef466c173790094e1d30a9fe49cdaca21257
+FILES = {
+  "threadpass": {
+    "pass-the-thread/package.json": "fb23bd3affd088600fa00797e65d0747aa9786b4e0d6cb0713be97a4b2ddc020",
+    "pass-the-thread/src/bridge-store.ts": "9e69b385418342dd33d8f6a6f3f717a2f6cd7a27acc3e5bf2c89e8c3d46c594b",
+    "pass-the-thread/src/citation.ts": "8c3a59fa8dff14f7a57de62cc0dac0fee55b93f397034b49b78f4e093856dcab",
+    "pass-the-thread/src/claude-desktop-source.ts": "546c39e02183b2edcc6d83121e9e8ed3b43190f46726e55c659bb3e8da0994ef",
+    "pass-the-thread/src/claude-desktop-target.ts": "07c267fc0166ec593bedab0953abce8c9a40700a80054c7aa801ecf0213c774b",
+    "pass-the-thread/src/claude-forward-target.ts": "d5d82ad198a43713204ce11a3cf7edbdb7f0e33128f50c705f5af8a53f214ba3",
+    "pass-the-thread/src/claude-goal-target.ts": "6f134355b5804d4d26bfdf38960859fd1f36268f4337f695ef91f50180bbc223",
+    "pass-the-thread/src/claude-source.ts": "489be92355a5264ff99e69224701735150fc3adb9241a69e7aa8939ca1b8006c",
+    "pass-the-thread/src/claude-target.ts": "4980f4d46a9949147c1b12923c272837116b313f026560d6df97b62f921c307b",
+    "pass-the-thread/src/claude-to-ir.ts": "a1ea37c524f1e20d427b2e6d2420fdfacb0003a58fa5282e7634b075817e1bbc",
+    "pass-the-thread/src/cli.ts": "095c7d2c49985ee6f71d35ffb0e38989a824ff0b077f140677529585e836df78",
+    "pass-the-thread/src/codex-db.ts": "d0b2c3b87af1add836bee5d3f18c706e469341089acd30337e14dc9c6e723ae5",
+    "pass-the-thread/src/codex-desktop-state.ts": "eaae3a55171b65fe204848ee7bc5aca47e452cfa6637cdfd10d68e8b42273ccf",
+    "pass-the-thread/src/codex-goal-target.ts": "e52668277e777e5e0623556e2b4525aa98be35aa52bdcb86ec092a4d11e66f08",
+    "pass-the-thread/src/codex-source.ts": "56e2eada9ebfff4f1173582beadb1b6f7be5463866ec2b176d606e0aec26a7ca",
+    "pass-the-thread/src/codex-target-db.ts": "84ad17ed2048d812da8c9819ce0e864ad67c1565a3f10cf84149ecf24b1ce410",
+    "pass-the-thread/src/codex-target.ts": "a966995758cb8fdf9401ee50c3c8d4eb0028d167aa3705a929b0a79d85935e3b",
+    "pass-the-thread/src/codex-thread-names.ts": "22284b07e6d5f4163d4dbf7d6ef7bc1c619dee51040435ec8c77cec1615885d1",
+    "pass-the-thread/src/codex-to-ir.ts": "c78cbe78317b22ad87fada30f3cc49c79a746860e296581f6bfa14e1094d8aa9",
+    "pass-the-thread/src/compat/codex/v26_721_41059.ts": "30b00b53426269c62af6772e7ec62c9b2c8851a17688e39870853dac50cfde99",
+    "pass-the-thread/src/continued.ts": "2467545bbc745476d480fe18f8d987d500c5fa5605ca0a01e8a077833019f439",
+    "pass-the-thread/src/envelope.ts": "7a6077c8692c1c89ab9d5494ec10a1533145194c6e7686e3b6ea6d6ac09a3dbe",
+    "pass-the-thread/src/filter.ts": "2316b86de7fcff3c4b23a431e4b658914cc5153292cd66a0ebf7d97d43e75d5e",
+    "pass-the-thread/src/fix.ts": "ebd45fcf38d3b9a57d4666187d5d18d6dc5b4982d69b3f859693afe86c52e6fa",
+    "pass-the-thread/src/goal.ts": "479b2ebf15313445ccf3a5278a162177e8b15f8fe064981c5718399c4ec1bf89",
+    "pass-the-thread/src/import-plan.ts": "7109fccafe3c54d185adebbccc5f2c110ff6d5d7fae16afe3632fdaee08c5b17",
+    "pass-the-thread/src/ir.ts": "4f1b79b8ad428a61e2d35091a6c964d3e99ba7619c0cac57ee026f58d9499f06",
+    "pass-the-thread/src/loss-report.ts": "845f32de1090004c1c377300a86eb68fb2c5f1e668bc40c42be559974a90e7b3",
+    "pass-the-thread/src/map.ts": "294d3f7905c096e2544a8bc366a9bbc4caa4a9b25f5052f8643896d5c1cc3323",
+    "pass-the-thread/src/matrix-cli.ts": "e391e9aa3a98a9d1dfa9204b8957fd8ddd673d313a7194c46b8be0130b0d3362",
+    "pass-the-thread/src/npm-flags.ts": "86deeb5062f4e1dc8748eba88ed17698ea623bbe847b05732b19c840328ea45f",
+    "pass-the-thread/src/operation-journal.ts": "854b77d70a0c78a3c0bf402d2d1d0915eaeb6eb40a6d4f1fe89c5f1015f67992",
+    "pass-the-thread/src/paths.ts": "000e01fc8389d55f9eb2b58440c77111fa4a40d6379725fcab9bae4d57d8232b",
+    "pass-the-thread/src/policy.ts": "81836e05dc720edec14046cd383aac96fdf0c9767654fa7dd9f0d041e5c805a3",
+    "pass-the-thread/src/preamble.ts": "e49aa8d2cf1e2032269357ef659101ac2da862e5c2b611393466218c5bda470c",
+    "pass-the-thread/src/project-identity.ts": "58308a00b50a8b00a1fb657273a1167c09106b008d9bf13451a83835c03bca08",
+    "pass-the-thread/src/render-mode.ts": "f01ca6cd5f1ca38b5cb8bc74843d4af5c4933961d7fb9739531bae5c6e0321ba",
+    "pass-the-thread/src/repair.ts": "3288aa5f000d6a086317d8696f1c29d89943068b4f8a5a5a86766a152ffb39ac",
+    "pass-the-thread/src/selection.ts": "7520ee80ed0a046b19ee90cec450e5d42ed9e2a91388d6ef9633772c714ec9f8",
+    "pass-the-thread/src/session-handoff-cli.ts": "9448dee4b89f5313d0a098433a5993c1a9e77557bb18b6e026a812831c711ce8",
+    "pass-the-thread/src/session-handoff.ts": "47e00ca78d493d33681ab0b88db4b304ad9dcc0828f06196c85fbe25da91ccf6",
+    "pass-the-thread/src/threadpass.ts": "1e4ff23fa11e54c1b75f22219cb6745b836484c52e36bc90e438b6977c56a467",
+    "pass-the-thread/src/types.ts": "94e91cfa37bc6c068bb46043def6ffe16df7223993f4f3f9f371780c8da54ece",
+    "pass-the-thread/src/validate.ts": "7218c8bb30e7cc040905dd761345626a5d5a57be6174a93706a991dff853e10f",
+    "pass-the-thread/src/version-gate.ts": "4d2fb9c955ddcd0b1aae2faac80ab1cf93d0d5f28e46ca4a717cfd9e67c1c898"
+  },
+  "txcript": {
+    "node_modules/txcript/package.json": "65d5e4adc90f67ed0b5c7a4f3e5dcb419d632eb335049b811ed0a1b86d89afe1",
+    "node_modules/txcript/pkg/txcript.js": "535554b645d7f8594dfec22b07cca64b8fab322798e413ca9598399ed8d8c9b7",
+    "node_modules/txcript/pkg/txcript_bg.wasm": "ead9ce4b95208a8f7f17aa4d9dc1733bfee2ffb4c14237aaf51fd2fd4c4ea48d"
+  }
+}

@@ -1,0 +1,33 @@
+name: "Bug report / Fehler melden"
+description: "Reproduce a problem with synthetic data / Fehler mit Testdaten zeigen"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report can be public.** For security or privacy issues use [Security](https://github.com/xardas180293-sudo/codex-claude-universal-git-migrator/security). If no private channel is available, ask only how to reach the maintainer privately.
+        **Diese Meldung kann öffentlich sein.** Nutze bei Sicherheits- oder Datenschutzproblemen den vertraulichen Meldeweg. Fehlt dieser, frage nur nach einem privaten Kontakt.
+  - type: checkboxes
+    attributes:
+      label: "Privacy / Datenschutz"
+      options:
+        - label: "Synthetic data only. No private paths, logs, screenshots or secrets. Nur Testdaten, keine privaten Pfade, Protokolle, Screenshots oder Geheimnisse."
+          required: true
+  - type: input
+    id: versions
+    attributes:
+      label: "MegaHub version or commit, OS, Python, Git / Version oder Commit, System, Python, Git"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps with invented data / Schritte mit erfundenen Daten"
+      description: "Name the command and stage. Nenne den Befehl und den betroffenen Schritt."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected and observed result / Erwartetes und tatsächliches Ergebnis"
+    validations:
+      required: true

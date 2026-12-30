@@ -1,0 +1,590 @@
+{
+  "additional22": {
+    "ColinKiiim/codex-session-migration-skill": {
+      "license": "unresolved",
+      "nativeConsumer": false,
+      "revision": "6dd2a4220143c0b9969494d9572832a968df2382"
+    },
+    "Docker / Podman": {
+      "license": "not installed",
+      "nativeConsumer": false
+    },
+    "PostgreSQL": {
+      "license": "PostgreSQL",
+      "nativeConsumer": true,
+      "version": "17.12"
+    },
+    "SQLite": {
+      "license": "public domain",
+      "nativeConsumer": true,
+      "version": "3.55.0"
+    },
+    "WSL Ubuntu-24.04": {
+      "license": "system component with separate distribution licences",
+      "nativeConsumer": false
+    },
+    "git-lfs/git-lfs": {
+      "license": "MIT",
+      "nativeConsumer": false,
+      "version": "git-lfs/3.8.1 (GitHub; windows amd64; go 1.27.3; git a662a6db)"
+    },
+    "git/git": {
+      "license": "GPL-2.0-only",
+      "nativeConsumer": true,
+      "version": "git version 2.56.0.windows.4"
+    },
+    "huima5602-collab/codex-windows-data-migration-skill": {
+      "license": "MIT",
+      "nativeConsumer": true,
+      "revision": "14c3a4ae287c2c8526a2bf0e83df7f5d5df08f6a"
+    },
+    "tomimor/skills": {
+      "license": "MIT",
+      "nativeConsumer": false,
+      "revision": "b6f64f5bcaeb8085f6f380d848ff396305866d3a"
+    },
+    "xlogix/thread-project-linker-skill": {
+      "license": "MIT",
+      "nativeConsumer": true,
+      "revision": "3d8c8ef7714068cca3d5d7cb4cb8fd837d769ca0"
+    }
+  },
+  "schema": 1,
+  "sources": [
+    {
+      "integration22": {
+        "license": "Apache-2.0",
+        "nativeConsumer": true
+      },
+      "repository": "skillsynchq/txcript",
+      "revision": "2bf712eb76dd733ccea97997947265f5e4f1f9cb"
+    },
+    {
+      "integration22": {
+        "license": "Apache-2.0",
+        "nativeConsumer": true
+      },
+      "repository": "Agentryx-ai/pass-the-thread",
+      "revision": "d690ef466c173790094e1d30a9fe49cdaca21257"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "Ruya-AI/cozempic",
+      "revision": "fd41e95b85f283286eaca9419c19825abb6d053b"
+    },
+    {
+      "integration22": {
+        "license": "MIT declared by author",
+        "nativeConsumer": true
+      },
+      "repository": "IMBurbank/fix-claude-session",
+      "revision": "91ea3dd2b982d695cbc0f9712d2b041e1f89d2fe"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "dyoshikawa/rulesync",
+      "revision": "e949ee54fee2a90ea3212ec7f0fe632579a306cd"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "runkids/skillshare",
+      "revision": "dd154dd93f45e3965e585654ab53cbd240e179c8"
+    },
+    {
+      "integration22": {
+        "license": "NOASSERTION",
+        "nativeConsumer": false
+      },
+      "repository": "dariushoule/bonzobackup",
+      "revision": "be90a7af01278e7fd14138cd3e863a71a3a2c1f8"
+    },
+    {
+      "integration22": {
+        "license": "LicenseRef-MITNC-1.0",
+        "nativeConsumer": false
+      },
+      "repository": "KanadeK/bundle-drill",
+      "revision": "c86dbdeabe8e902ca90e62741a6cde7eb4d39c6a"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "rogermmf/claude-migrator",
+      "revision": "017b48451df86f219c4955a8afaf568df0403b7b"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "mirkobrombin/AgentTranscriptConverter",
+      "revision": "37d47b65e623392804bef24367c0baf638a3ffde"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "leofmarciano/agentctl",
+      "revision": "7997916508dd31e1c3643204c00d1cc19d08986e"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "aviadr1/claude-session-teleporter",
+      "revision": "81246a2379710e1dbc3880871f8585d478f7af54"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "Sertelegger/claude-sesh-mover",
+      "revision": "5a0b854859d58da4c244be74313e0582a72f7a9b"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "inmzhang/transession",
+      "revision": "45ae2353132a840286dc53a0f3320bb9aa21db04"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "MisterBrookT/codex2claude",
+      "revision": "5fef0ef2115652b7c43b7b692d3e678b0b9f9202"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "FredrikAhman/claudeimportfromcodex",
+      "revision": "4da558547805aadeb297b0293dbf419f0bb3ab1b"
+    },
+    {
+      "integration22": {
+        "decision": "optional user-supplied source",
+        "externalReader": "Pinned functions loaded from user-supplied source",
+        "license": "CC BY-SA 4.0",
+        "nativeConsumer": false
+      },
+      "repository": "builderpepc/agent-migrator",
+      "revision": "b7ff78e607fcc66a4c4da2c404c1f617f673e649"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "connectwithprakash/agent-session-bridge",
+      "revision": "0e23f6c94306d11867a5b8913c62c6fceebbaa02"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "nerln/claude-codex-bridge",
+      "revision": "56e0776b3aa8a8ffe42c55c78b1c508b8811440a"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "Apache-2.0",
+        "nativeConsumer": false
+      },
+      "repository": "DavidDingXu/agent-handoff",
+      "revision": "4c33bb052eadae61f21615029e573acba5ad1d60"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "wan-you/skein",
+      "revision": "2ef41b25b98a26492c777281cbc08e1a91a26e5c"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "achammah/claude-codex-converter",
+      "revision": "bb57654df6d741ab8db00b8cbc97a7adb8c307ed"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "mgreau/zen",
+      "revision": "9bc8168245a8763cbffb2d4ba5f4082aa2188a9a"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "Apache-2.0",
+        "nativeConsumer": false
+      },
+      "repository": "z2z23n0/agent-capsule",
+      "revision": "f506789509c3082318af4a3965347e4028925ab7"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "alexei-led/resume-from",
+      "revision": "93c4fd87f540d136b77e9dc460e094204fe25480"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "Enderfga/cc-codex-switch",
+      "revision": "176194aafb63e2321bf287269360a1ccd7750885"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "bojieli/agentswap",
+      "revision": "8b3bba0c102dc971c5a19479c97486d098829d21"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "nimishgj/agentswap",
+      "revision": "9ab2650bd62b85f5d5a64697409ec88eac36ef50"
+    },
+    {
+      "integration22": {
+        "license": "Apache-2.0",
+        "nativeConsumer": true
+      },
+      "repository": "Jettlin927/agentcarry",
+      "revision": "c8eec1a8cff72bafa84e4d6ce902fda520fc9bd3"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "saieeshb/unabridged",
+      "revision": "05f9d9f846ab521e00d5983004cbada9555ab992"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "liwala/session-porter",
+      "revision": "c973b70d3384e7676375f1186187c4549f172279"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "bohdanpodvirnyi/agent-session-bridge",
+      "revision": "2604c7ab3f4b9704ae7c4b829a1eb450ee18566e"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "ostiums/codex-resume",
+      "revision": "ca35ea2cea8ee855e8b7f1bf199e8caa2fb5e1f8"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "hatcheck/hatcheck",
+      "revision": "668927a1cc1234b62613e57048ebe80da35aef43"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "zhaoSimonone/codex-thread-recovery",
+      "revision": "4b7a694476563f7f080bec672b3a55e7e03d3fc0"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "JasirVoriya/codex-session-recovery-cli",
+      "revision": "1c547e4826de843119831e4733889813c4345c44"
+    },
+    {
+      "integration22": {
+        "license": "unresolved",
+        "nativeConsumer": false
+      },
+      "repository": "hj01857655/codex-doctor",
+      "revision": "31b06328b9f7fd31e7f39f2be9ef1840c18b7480"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "agustif/codex-recover",
+      "revision": "7fe5e66fe7d07f427adf83a08ad6508704a1337e"
+    },
+    {
+      "integration22": {
+        "license": "unresolved",
+        "nativeConsumer": false
+      },
+      "repository": "jerrinbright/codex-config",
+      "revision": "e88867cf989a668ce13edd2089fe82ad26e6ca9e"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "ymonster/cc_jsonl_fix",
+      "revision": "0523d2584e7037b50c89b0df67d9ba8f4edb0991"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "kolkov/ccdiag",
+      "revision": "135927b68a4ed0132655d28e99fe502f9da4dc98"
+    },
+    {
+      "integration22": {
+        "license": "unresolved",
+        "nativeConsumer": false
+      },
+      "repository": "dvg-p4/claude-code-jsonl-tools",
+      "revision": "5ef3fcc4c1cd90a83ef446e368c466f1645b94a1"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "S40911120/recensa",
+      "revision": "537de43c0cf0d344fdd8334eb00b15b6f45e828e"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "neilberkman/ccrider",
+      "revision": "a54309eb43ae4cf7fee69150d3ac7f8b4dd0028a"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "utensils/claudex",
+      "revision": "84cd767a561b7132f1feb9c0c62658593c35a58d"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "dallay/agentsync",
+      "revision": "eff569f45b2867a2a8c05d4d44159cc26436e044"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "chrisleekr/agentsync",
+      "revision": "2efe667e533d5eb9bf8fb3af73d064865665e2fa"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "chasepd/AgentSync",
+      "revision": "8c15e3e1f0825c5f76c46c53f09cd394d6362538"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "liamdmcgarrigle/agent-config-sync",
+      "revision": "fb1fadc2322bb847b5daf313954978f76446dfb3"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "supermodo/skills",
+      "revision": "58cd1c32795b97d5b274b32011e1fee82ea81c78"
+    },
+    {
+      "integration22": {
+        "license": "see license review",
+        "nativeConsumer": false
+      },
+      "repository": "haikalthrq/ai-skill-portable",
+      "revision": "dfc4aa29aff87d984172dda186ccf6d28d44c786"
+    },
+    {
+      "integration22": {
+        "license": "see license review",
+        "nativeConsumer": false
+      },
+      "repository": "viteinfinite/sync-skills",
+      "revision": "88e22f83eb161557039c4a2aa8d66a39e1d60581"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "ryanreh99/skills-sync",
+      "revision": "c52ae6911052a755ad3832e4503d67c37c0382f7"
+    },
+    {
+      "integration22": {
+        "license": "Apache-2.0",
+        "nativeConsumer": false,
+        "version": "2.1.2"
+      },
+      "repository": "hyperi-io/repo-backup",
+      "revision": "85ba0c196342ee1fad4382a66a89b9fbc354fc77"
+    },
+    {
+      "integration22": {
+        "license": "MIT (package metadata)",
+        "nativeConsumer": false,
+        "version": "1.2.0"
+      },
+      "repository": "drmikecrowe/git-worktree-organize",
+      "revision": "e8b876dc3c12260e75d60c5795004f646b8f68c3"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "twpayne/chezmoi",
+      "revision": "8ad55ac0c98df5a140262910fc69539345b2d340"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "jdx/mise",
+      "revision": "da153ab3eaaac84a6e34311c17f2cc1f9f0519ac"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "microsoft/winget-cli",
+      "revision": "3cd30920bb9b603bf350f92ec8578a9be9d68543"
+    },
+    {
+      "integration22": {
+        "license": "MIT",
+        "nativeConsumer": true
+      },
+      "repository": "xhluca/session-migrate",
+      "revision": "fefb719088dc0157b16f071065daa30434a0b980"
+    },
+    {
+      "integration22": {
+        "license": "see license review",
+        "nativeConsumer": false
+      },
+      "repository": "mkiiim/session-migrate",
+      "revision": "918ef40d4bc94f0707962c8171100cb5221aa821"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "MIT",
+        "nativeConsumer": false
+      },
+      "repository": "ahmojo/codex-claude-transfer",
+      "revision": "86a035b07db319c7385e49dd1940bdd9f5571c24"
+    },
+    {
+      "integration22": {
+        "decision": "reference-only",
+        "license": "Apache-2.0",
+        "nativeConsumer": false
+      },
+      "repository": "roeehrl/hopsesh",
+      "revision": "cdbfe6c76344b876605acca56d6a7ae6c16ff963"
+    },
+    {
+      "integration22": {
+        "license": "Apache-2.0",
+        "nativeConsumer": false
+      },
+      "repository": "openai/codex-plugin-cc",
+      "revision": "db52e28f4d9ded852ab3942cea316258ae4ef346"
+    },
+    {
+      "integration22": {
+        "license": "BSD-2-Clause",
+        "nativeConsumer": true
+      },
+      "repository": "restic/restic",
+      "revision": "eba42dac704a9731a134ac915a2b21b7bfb8faae"
+    },
+    {
+      "integration22": {
+        "license": "Apache-2.0",
+        "nativeConsumer": true
+      },
+      "repository": "kopia/kopia",
+      "revision": "37f2f39f64b4bee057ae712874c8102da949ba48"
+    }
+  ]
+}

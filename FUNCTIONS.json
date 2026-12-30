@@ -1,0 +1,4972 @@
+{
+  "schema": 1,
+  "statuses": {
+    "p": "native-partial",
+    "a": "alternative",
+    "t": "technical-block",
+    "l": "license-block",
+    "s": "safety-block",
+    "n": "native-scoped",
+    "c": "shared-scoped",
+    "u": "partial"
+  },
+  "profiles": {
+    "formats": {
+      "action": "formats-stage",
+      "positive": null,
+      "negative": null,
+      "effect": "isolated projection, original identity separately checked",
+      "rollback": "quarantine the isolated output"
+    },
+    "transcript": {
+      "action": "transcript-convert",
+      "positive": null,
+      "negative": null,
+      "effect": "isolated transcript and field readback",
+      "rollback": "discard only the sealed copy"
+    },
+    "claude": {
+      "action": "repair-stage",
+      "positive": null,
+      "negative": null,
+      "effect": "offline Claude diagnostic or reconstruction",
+      "rollback": "retain source and previous journal"
+    },
+    "codex": {
+      "action": "repair-stage",
+      "positive": null,
+      "negative": null,
+      "effect": "isolated Codex index or repair evidence",
+      "rollback": "retain pre-repair snapshot"
+    },
+    "configuration": {
+      "action": "config-stage",
+      "positive": null,
+      "negative": null,
+      "effect": "isolated configuration projection",
+      "rollback": "config-rollback"
+    },
+    "rulesync": {
+      "action": "rulesync-preview",
+      "positive": null,
+      "negative": null,
+      "effect": "private conversion preview with policy loss check",
+      "rollback": "discard preview, keep input"
+    },
+    "drill": {
+      "action": "drill-restore",
+      "positive": null,
+      "negative": null,
+      "effect": "isolated restoration from a verified chain",
+      "rollback": "drill-rollback"
+    },
+    "continuity": {
+      "action": "continuity-review",
+      "positive": null,
+      "negative": null,
+      "effect": "identity and loss review",
+      "rollback": "no live change"
+    },
+    "transfer": {
+      "action": "check-files",
+      "positive": "tests/test_transfer.py#test_real_copy_repair_and_recover_without_source",
+      "negative": "tests/test_transfer.py#test_nonlocal_links_and_missing_mapping",
+      "effect": "registered worktree and object readback",
+      "rollback": "rollback-files"
+    },
+    "rebuild": {
+      "action": "recovery-extract",
+      "positive": null,
+      "negative": null,
+      "effect": "separate restored tree",
+      "rollback": "retain original and prior snapshot"
+    },
+    "chezmoi": {
+      "action": "drill-restore",
+      "positive": null,
+      "negative": null,
+      "effect": "verify plain exported dotfiles in a fresh target",
+      "rollback": "drill-rollback"
+    },
+    "restic": {
+      "action": "recovery-extract",
+      "positive": null,
+      "negative": null,
+      "effect": "verify encrypted local snapshot and restored bytes",
+      "rollback": "retain previous snapshot, isolate restore"
+    },
+    "kopia": {
+      "action": "recovery-extract",
+      "positive": null,
+      "negative": null,
+      "effect": "verify all files and independent restored tree",
+      "rollback": "retain previous snapshot, isolate restore"
+    },
+    "environment": {
+      "action": "environment-stage",
+      "positive": null,
+      "negative": null,
+      "effect": "isolated environment export verification",
+      "rollback": "quarantine target"
+    },
+    "postgres": {
+      "action": "drill-restore",
+      "positive": null,
+      "negative": null,
+      "effect": "custom dump and separate database reopen",
+      "rollback": "drill-rollback"
+    },
+    "codec": {
+      "action": "convert",
+      "positive": null,
+      "negative": null,
+      "effect": "common event representation and native projection",
+      "rollback": "keep original and quarantine the staged projection"
+    }
+  },
+  "scoped": {
+    "porter-review": {
+      "action": "porter-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Rehearse both native porter directions and audit dialogue order, tool pairings and output loss",
+      "limit": "Closed exports only. No native session creation, import or continuation.",
+      "rollback": "No persistent changes"
+    },
+    "loss-review": {
+      "action": "loss-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Measure active-chain trimming, protected turns and lost tool bodies through native transfer rules",
+      "limit": "Claude to Codex rehearsal only. Generic token estimate, no import or client readback.",
+      "rollback": "No persistent changes"
+    },
+    "bridge-review": {
+      "action": "bridge-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Compare cct byte readers and writers through native roundtrips in both directions. Counts dialogue, tool and attachment losses.",
+      "limit": "Closed local exports only. No live client import, identity adoption or native profile changes.",
+      "rollback": "No persistent changes"
+    },
+    "worktree-details": {
+      "action": "inspect",
+      "positive": "tests/test_transfer.py#test_conflict_inventory",
+      "negative": "tests/test_transfer.py#test_nonlocal_links_and_missing_mapping",
+      "effect": "Check branch digests, paired HEADs, divergence from main checkout and seven unmerged index states.",
+      "limit": "Local registered roots only. No branch reset, conflict resolution or remote tracking check.",
+      "rollback": "No persistent changes"
+    },
+    "stash-trees": {
+      "action": "drill-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Bind stash layers and explicitly selected dropped stash IDs. The backup and restore stages replay their Git trees in isolation.",
+      "limit": "Existing local objects only. No automatic discovery or conflict-free application guarantee.",
+      "rollback": "No persistent changes"
+    },
+    "restic-objects": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Read and verify selected encrypted drill objects using native dump.",
+      "limit": "Pinned snapshot, up to 16 selected digests and 64 MiB total. Unselected bytes remain unverified.",
+      "rollback": "No persistent changes"
+    },
+    "kopia-objects": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Read and verify selected encrypted drill objects using native show.",
+      "limit": "Pinned snapshot, up to 16 selected digests and 64 MiB total. Unselected bytes remain unverified.",
+      "rollback": "No persistent changes"
+    },
+    "format-roundtrip": {
+      "action": "format-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Compare ordered dialogue and embedded image bytes and tool-result bindings after a native roundtrip.",
+      "limit": "Only events the original parser recognized. External media and document bytes are not verified.",
+      "rollback": "No persistent changes"
+    },
+    "snapshot-consistency": {
+      "action": "snapshot-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Reconcile selected index, SQLite threads, archive, dialogue and runtime bindings. Optionally compare attachment rows, index and rollout bytes with a second closed export.",
+      "limit": "Caller-declared inventory only. No repair, paginated history, external attachment integrity or Desktop visibility.",
+      "rollback": "No persistent changes"
+    },
+    "image-archive": {
+      "action": "image-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Validate TAR boundaries, Docker references and OCI descriptor sizes and SHA-256 without extracting.",
+      "limit": "Legacy layers without a digest only have member and size checks. No signatures, layer semantics or daemon.",
+      "rollback": "No persistent changes"
+    },
+    "git-drill": {
+      "action": "drill-backup",
+      "positive": null,
+      "negative": null,
+      "effect": "Create and replay ordered local bundles in an isolated bare repository.",
+      "limit": "Needs complete approved roots, sidecar and all prerequisite levels. No upstream or force update.",
+      "rollback": "Keep prior levels and use drill-rollback on restored targets"
+    },
+    "git-stash": {
+      "action": "drill-restore",
+      "positive": null,
+      "negative": null,
+      "effect": "Recover selected stash trees, detached HEADs and worktree contents from the bound sidecar.",
+      "limit": "Local known objects only. No automatic application to other branches.",
+      "rollback": "drill-rollback"
+    },
+    "image-static": {
+      "action": "image-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Verify a closed Docker or OCI archive without importing it.",
+      "limit": "No layer semantic validation or engine start. Only referenced SHA-256 objects can be verified.",
+      "rollback": "No persistent changes"
+    },
+    "restic-snapshot": {
+      "action": "recovery-snapshot",
+      "positive": null,
+      "negative": null,
+      "effect": "Create an encrypted local snapshot with the pinned engine.",
+      "limit": "Local recovery protocol only. No remote, repository pruning or policy changes.",
+      "rollback": "Retain sealed source and previous snapshot"
+    },
+    "restic-verify": {
+      "action": "recovery-verify",
+      "positive": null,
+      "negative": null,
+      "effect": "Read back the encrypted snapshot and verify selected recovery state.",
+      "limit": "Local recovery protocol only. No remote, repository pruning or policy changes.",
+      "rollback": "Retain sealed source and previous snapshot"
+    },
+    "kopia-snapshot": {
+      "action": "recovery-snapshot",
+      "positive": null,
+      "negative": null,
+      "effect": "Create an encrypted local snapshot with the pinned engine.",
+      "limit": "Local recovery protocol only. No remote, repository pruning or policy changes.",
+      "rollback": "Retain sealed source and previous snapshot"
+    },
+    "kopia-verify": {
+      "action": "recovery-verify",
+      "positive": null,
+      "negative": null,
+      "effect": "Read back the encrypted snapshot and verify selected recovery state.",
+      "limit": "Local recovery protocol only. No remote, repository pruning or policy changes.",
+      "rollback": "Retain sealed source and previous snapshot"
+    },
+    "rewrite-review": {
+      "action": "rewrite-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Rehearse both native Go identity rewrite and history detachment with synthetic destination and fixed time. Compare numerical, dialogue and metadata changes.",
+      "limit": "No live import, image path replacements or materialization of inherited history.",
+      "rollback": "No persistent changes"
+    },
+    "normalize-claude": {
+      "action": "normalize-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Native Python normalization rehearsal with generated field and loss counts",
+      "limit": "Closed Claude export up to 1 MiB. No adoption of generated IDs, model metadata or rewritten content.",
+      "rollback": "No persistent changes"
+    },
+    "converter": {
+      "action": "converter-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Original bidirectional Python codec and reverse comparison for visible text, images and tool payloads",
+      "limit": "Closed Codex/Claude export up to 8 MiB. Branch selection required for ambiguity. No configuration or account import.",
+      "rollback": "No persistent changes"
+    },
+    "tool-schema": {
+      "action": "tool-map",
+      "positive": null,
+      "negative": null,
+      "effect": "Original Rust map_tool on tool names and indexed argument fields with collision refusal",
+      "limit": "Three agent dialects, schema names only. No shell values, model input, execution or target availability claim.",
+      "rollback": "No persistent changes"
+    },
+    "notification": {
+      "action": "cozempic-preview",
+      "positive": null,
+      "negative": null,
+      "effect": "Run original cmd_nudge twice with latch check or cmd_remind with supplied rules and counter in a disposable home",
+      "limit": "No hooks, durable state, profile, context injection or reload. Usage and window are original estimates.",
+      "rollback": "Discard isolated preview. Original recording and counters remain unchanged."
+    },
+    "handoff-file": {
+      "action": "handoff-save",
+      "positive": null,
+      "negative": null,
+      "effect": "Save and reopen a project-bound manual summary with the original pass-the-thread header and reader",
+      "limit": "Manual reviewed Markdown only. No command installation, automatic chat capture or execution.",
+      "rollback": "Keep the private journal isolated. Source unchanged."
+    },
+    "patch-rehearsal": {
+      "action": "patch-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Parse apply_patch operations and rehearse updates in memory with pinned codex-recover functions",
+      "limit": "Explicit text and base pins only. No interactive selection, destination occupancy check, uniqueness proof or apply.",
+      "rollback": "No persistent changes"
+    },
+    "corpus": {
+      "action": "original-read",
+      "positive": null,
+      "negative": null,
+      "effect": "Run native txcript codecs against an independent ordered dialogue projection and report per-target roundtrip differences and timing",
+      "limit": "Only explicit closed Codex/Claude exports. No profile discovery, prior-build benchmark or real user corpus.",
+      "rollback": "No persistent changes"
+    },
+    "list": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_catalogue_and_diagnostics",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline list via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "search": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_query_and_browse",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline search via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "history": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_query_and_browse",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline history via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "doctor": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_catalogue_and_diagnostics",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline doctor via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "summary": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_query_and_browse",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline turns, roles, last excerpts and bounded tool metadata",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "stats": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_catalogue_and_diagnostics",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline stats via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "preview": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_query_and_browse",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline preview via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "roots": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_catalogue_and_diagnostics",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline roots via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "current": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_catalogue_and_diagnostics",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Most recent timestamp, tied sources and optional case-sensitive match in last 50 Claude lines of visible dialogue",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "browser": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_dispatcher_and_terminal",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline terminal browsing, search, history, summary, current, digest, status and diagnostics",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "trajectory": {
+      "action": "session-index",
+      "positive": "tests/test_session_index.py#test_trajectory_catalogue",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Offline trajectory via sessionIndex or session_index.py",
+      "limit": "Pinned closed exports only. No live discovery, native UI, model summary or provider state.",
+      "rollback": "No persistent changes"
+    },
+    "exchange": {
+      "action": "exchange",
+      "positive": null,
+      "negative": null,
+      "effect": "Sealed package, source/target matrix, per-projection fidelity and loss reasons, targeted restore",
+      "limit": "Codex and Claude source subset. No live import, project execution, native goal write or provider resume.",
+      "rollback": "Exchange rollback isolates package. Retain independent encrypted store and key."
+    },
+    "compact": {
+      "action": "exchange",
+      "positive": null,
+      "negative": null,
+      "effect": "Detached compact with sealed original and readback",
+      "limit": "Codex and Claude source subset. No live import, project execution, native goal write or provider resume.",
+      "rollback": "Exchange rollback isolates package. Retain independent encrypted store and key."
+    },
+    "conversion": {
+      "action": "exchange",
+      "positive": null,
+      "negative": null,
+      "effect": "Detached conversion with sealed original and readback",
+      "limit": "Codex and Claude source subset. No live import, project execution, native goal write or provider resume.",
+      "rollback": "Exchange rollback isolates package. Retain independent encrypted store and key."
+    },
+    "recovery": {
+      "action": "exchange",
+      "positive": null,
+      "negative": null,
+      "effect": "Detached recovery with sealed original and readback",
+      "limit": "Codex and Claude source subset. No live import, project execution, native goal write or provider resume.",
+      "rollback": "Exchange rollback isolates package. Retain independent encrypted store and key."
+    },
+    "skill": {
+      "action": "skill-compare",
+      "positive": null,
+      "negative": null,
+      "effect": "Version direction, member hashes, selected dependency and static issue checks",
+      "limit": "Explicit skill documents only. No managed profile or installation.",
+      "rollback": "No persistent changes"
+    },
+    "jsonc": {
+      "action": "config-stage",
+      "positive": null,
+      "negative": null,
+      "effect": "Parse JSONC and reduce to inert settings proposal",
+      "limit": "Supported configuration paths only. No provider settings activation.",
+      "rollback": "config-rollback"
+    },
+    "reference": {
+      "action": "reference-preview",
+      "positive": null,
+      "negative": null,
+      "effect": "Rulesync offline docs and gitignore preview",
+      "limit": "Isolated Ubuntu WSL, fixed runtime and targets. Never changes the project.",
+      "rollback": "No persistent changes"
+    },
+    "config": {
+      "action": "config-stage",
+      "positive": null,
+      "negative": null,
+      "effect": "Native project scanner or skill inventory, audit and pre/post diff",
+      "limit": "Only isolated, approved text proposals for Codex or Claude.",
+      "rollback": "config-rollback"
+    },
+    "capsule": {
+      "action": "capsule-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Check ZIP members and copied image digests, compare restored bytes",
+      "limit": "Local schema 1 ZIP only. Optional offline restore verification. No image rendering or external import.",
+      "rollback": "No persistent changes"
+    },
+    "restic": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Offline restic inspection and selected SHA-256 readback with dump",
+      "limit": "Explicit local inputs only. Repository queries require a sealed recovery receipt. No installation or network.",
+      "rollback": "No persistent changes"
+    },
+    "kopia": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Offline kopia inspection and selected SHA-256 readback with show",
+      "limit": "Explicit local inputs only. Repository queries require a sealed recovery receipt. No installation or network.",
+      "rollback": "No persistent changes"
+    },
+    "chezmoi": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Offline chezmoi inspection per README.md",
+      "limit": "Explicit local inputs only. Repository queries require a sealed recovery receipt. No installation or network.",
+      "rollback": "No persistent changes"
+    },
+    "winget": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Offline winget inspection per README.md",
+      "limit": "Explicit local inputs only. Repository queries require a sealed recovery receipt. No installation or network.",
+      "rollback": "No persistent changes"
+    },
+    "lfs": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Offline lfs inspection per README.md",
+      "limit": "Explicit local inputs only. Repository queries require a sealed recovery receipt. No installation or network.",
+      "rollback": "No persistent changes"
+    },
+    "versions": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Offline versions inspection per README.md",
+      "limit": "Explicit local inputs only. Repository queries require a sealed recovery receipt. No installation or network.",
+      "rollback": "No persistent changes"
+    },
+    "formulary": {
+      "action": "cozempic-preview",
+      "positive": null,
+      "negative": null,
+      "effect": "Pinned original registry and inert shell completion text",
+      "limit": "No shell sourcing or profile change.",
+      "rollback": "No persistent changes"
+    },
+    "strategy": {
+      "action": "cozempic-preview",
+      "positive": null,
+      "negative": null,
+      "effect": "Pinned single strategy preview on an isolated Claude copy",
+      "limit": "No execution of changes, hooks or automated reminder.",
+      "rollback": "No persistent changes"
+    },
+    "stdio": {
+      "action": "session-index",
+      "positive": null,
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Six scoped stdio tools, optional verified session references and bounded continuation ranges. Fixed plan filters and text rights.",
+      "limit": "Closed plan only. Explicitly enabled unique ID prefixes and approved exact Codex titles. No tool output or live discovery.",
+      "rollback": "No persistent changes"
+    },
+    "registered": {
+      "action": "session-register",
+      "positive": "tests/test_session_index.py#test_registered_roots",
+      "negative": "tests/test_session_index.py#test_refuse_unbound_and_unsafe",
+      "effect": "Register named roots and reopen independent signed-off plans",
+      "limit": "Explicit offline files only, no home scan or daemon.",
+      "rollback": "session-unregister moves unmodified plans to retired-roots."
+    },
+    "git-series": {
+      "action": "bundle-check",
+      "positive": null,
+      "negative": null,
+      "effect": "Rehearse ordered patches in an isolated index with a tree and changed path count after each step",
+      "limit": "Text series against pinned bundled tip only. No upstream build or live branch writes.",
+      "rollback": "Temporary repository and linked indices removed on exit"
+    },
+    "git-pr": {
+      "action": "bundle-check",
+      "positive": null,
+      "negative": null,
+      "effect": "Verify detached index tree, PR head, merge base, divergence, exact and folded overlap, component prefixes, executable bits, symlinks, gitlinks, type changes and Windows checkout hazards",
+      "limit": "Requires bundled refs/pull/N/head, related history. No network, working files or hosted changes.",
+      "rollback": "Temporary repository and linked indices removed on exit"
+    },
+    "canonical": {
+      "action": "exchange",
+      "positive": null,
+      "negative": null,
+      "effect": "Canonical v2 event, asset, parent, tool and ordered dialogue bindings. Legacy readback and target ID collision checks",
+      "limit": "Hub state only. No agentctl runtime, plugin execution or proprietary client state.",
+      "rollback": "Exchange rollback isolates package. Retain independent encrypted store and key."
+    },
+    "selected-import": {
+      "action": "exchange",
+      "positive": null,
+      "negative": null,
+      "effect": "Restore a selected verified projection and regenerate its offline index. Isolate unchanged import on rollback.",
+      "limit": "Hub packages only. No writes into active client storage or native database repair.",
+      "rollback": "Exchange rollback isolates package. Retain independent encrypted store and key."
+    },
+    "observations": {
+      "action": "exchange",
+      "positive": null,
+      "negative": null,
+      "effect": "Compare per-application modes, active tiers and capture-time board progress without reading profiles",
+      "limit": "Closed observations only, no live endpoint, profile switching or agent launch.",
+      "rollback": "Exchange rollback isolates package. Retain independent encrypted store and key."
+    },
+    "session-status": {
+      "action": "session-index",
+      "positive": null,
+      "negative": null,
+      "effect": "Offline machine, warning and project counts, handoff direction, task count and equal-size ledger hash comparison",
+      "limit": "Explicit offline documents only. No assertion of current reachability.",
+      "rollback": "No persistent changes"
+    },
+    "discover": {
+      "action": "session-index",
+      "positive": null,
+      "negative": null,
+      "effect": "Find Codex sources for a project outside an explicit digest baseline",
+      "limit": "Pinned exports only. No live scan.",
+      "rollback": "No persistent changes"
+    },
+    "digest": {
+      "action": "session-index",
+      "positive": null,
+      "negative": null,
+      "effect": "Correction candidates from user messages, excluding Claude sidechains",
+      "limit": "Heuristic matches only, no automatic learning.",
+      "rollback": "No persistent changes"
+    },
+    "restore-verify": {
+      "action": "capsule-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Check restored bytes, session ID, project, index uniqueness and Codex SQLite integrity and row",
+      "limit": "Closed matching snapshots only. No live launch or rewritten history.",
+      "rollback": "No persistent changes"
+    },
+    "project-jsonc": {
+      "action": "config-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Validate selected JSONC project fields. skill-compare with originalRoot also verifies the original parser and compares peer config.",
+      "limit": "Selected fields only, no write or activation.",
+      "rollback": "config-rollback"
+    },
+    "skill-health": {
+      "action": "skill-compare",
+      "positive": null,
+      "negative": null,
+      "effect": "Detect dependency cycles, indirect consumers, native checkSkill health and compareEntity drift with optional pinned originalRoot",
+      "limit": "Selected files only. No link traversal, external registry or provider calls.",
+      "rollback": "No persistent changes"
+    },
+    "codec-bound": {
+      "action": "original-read",
+      "positive": null,
+      "negative": null,
+      "effect": "Read installed txcript package API and WASM, exercise registered codecs on a synthetic ordered dialogue and report losses",
+      "limit": "Installed release and declared formats only. No upstream scaffold, publishing or universal fidelity.",
+      "rollback": "No persistent changes"
+    },
+    "codec-query": {
+      "action": "original-read",
+      "positive": null,
+      "negative": null,
+      "effect": "Index up to sixteen explicitly bound documents with the native Searcher",
+      "limit": "Local, selected files and bounded search only.",
+      "rollback": "No persistent changes"
+    },
+    "codec-mcp": {
+      "action": "session-index",
+      "positive": null,
+      "negative": null,
+      "effect": "Filtered list, ordered visible-message search and paged reads via the offline stdio bridge",
+      "limit": "Local adapter. No upstream rmcp executable or external service.",
+      "rollback": "No persistent changes"
+    },
+    "retained-context": {
+      "action": "exchange-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Import a selected original, attached files and referenced compact tool records; verify and roll back",
+      "limit": "Closed exports, separate receiver only. No live client state.",
+      "rollback": "exchange rollback; retain original encrypted package"
+    },
+    "guarded-history": {
+      "action": "matrix-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Map historical call schemas with the original tool mapper and refuse loss of result semantics",
+      "limit": "Only mapped schema names for supported routes, no command execution.",
+      "rollback": "matrix-rollback"
+    },
+    "client-return": {
+      "action": "matrix-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Relocate a closed dialogue and append verified text to the original client identity on return",
+      "limit": "Selected detached client formats only. Explicit branches, no live database or account changes.",
+      "rollback": "matrix-rollback"
+    },
+    "client-status": {
+      "action": "exchange-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Check recorded action and approval state before importing each selected item",
+      "limit": "Status at capture only. No current service reachability or external approval.",
+      "rollback": "Retain store and roll back isolated import"
+    },
+    "claude-index": {
+      "action": "export-review",
+      "positive": "tests/test_export_review.py#test_dialogue",
+      "negative": "tests/test_export_review.py#test_dialogue",
+      "effect": "Resolve visible main dialogue pairs, reject ambiguous branches, propose count corrections",
+      "limit": "Detached JSONL with complete parents. No automatic changes to a client index.",
+      "rollback": "No persistent changes"
+    },
+    "skill-update": {
+      "action": "export-review",
+      "positive": "tests/test_export_review.py#test_resume",
+      "negative": "tests/test_export_review.py#test_resume",
+      "effect": "Compute remaining verified copies, restore order, conflicts and local changes",
+      "limit": "Selected portable file manifests only, no global skill overwrites.",
+      "rollback": "No persistent changes"
+    },
+    "mcp-config": {
+      "action": "export-review",
+      "positive": "tests/test_export_review.py#test_projection",
+      "negative": "tests/test_export_review.py#test_projection",
+      "effect": "Compare JSON and TOML endpoints, report alias and dependency conflicts, propose vetted local entries",
+      "limit": "No server start, environment value transfer or host setting changes.",
+      "rollback": "No persistent changes"
+    },
+    "sqlite-rebuild": {
+      "action": "reindex-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Rebuild a selected detached Codex state and verify after restart and rollback",
+      "limit": "Synthetic profiles and pinned app server. No live index repair.",
+      "rollback": "reindex-rollback"
+    },
+    "patch-recover": {
+      "action": "patch-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Restore selected postimages by index, path and hash using the original parser",
+      "limit": "Bound plain text and unique context only. No application in a working tree.",
+      "rollback": "patch-rollback retains files"
+    },
+    "local-refs": {
+      "action": "drill-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Verify local PR/MR references against exact worktree revisions after restore",
+      "limit": "No hosting provider or remote worktree operations.",
+      "rollback": "drill-rollback"
+    },
+    "sqlite-rows": {
+      "action": "drill-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Check storage classes, table rows, foreign keys and WAL checkpoint against native SQLite backup",
+      "limit": "Explicit ordinary tables in detached databases.",
+      "rollback": "drill-rollback"
+    },
+    "pg-objects": {
+      "action": "drill-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Reject incomplete catalogues before updating the restore point; verify synthetic restore",
+      "limit": "No execution of user SQL or access to live clusters.",
+      "rollback": "drill-rollback"
+    },
+    "layer-read": {
+      "action": "image-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Check layer members, compressed size bounds, ordered uncompressed image identities and whiteouts",
+      "limit": "No container start or filesystem extraction.",
+      "rollback": "No persistent changes"
+    },
+    "files-restic": {
+      "action": "recovery-tools",
+      "positive": null,
+      "negative": null,
+      "effect": "Back up and recover selected ordinary files after source loss using restic",
+      "limit": "Local, bounded and explicitly bound files only. No remote credential use.",
+      "rollback": "Keep source and restore into a new directory."
+    },
+    "files-kopia": {
+      "action": "recovery-tools",
+      "positive": null,
+      "negative": null,
+      "effect": "Back up and recover selected ordinary files after source loss using kopia",
+      "limit": "Local, bounded and explicitly bound files only. No remote credential use.",
+      "rollback": "Keep source and restore into a new directory."
+    },
+    "winget-export": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Check original nested static archive or compare pinned environment and version records",
+      "limit": "Static user-selected exports only. No install or host configuration changes.",
+      "rollback": "No persistent changes"
+    },
+    "mise-export": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Check original nested static archive or compare pinned environment and version records",
+      "limit": "Static user-selected exports only. No install or host configuration changes.",
+      "rollback": "No persistent changes"
+    },
+    "chezmoi-tree": {
+      "action": "backup-inspect",
+      "positive": null,
+      "negative": null,
+      "effect": "Check original nested static archive or compare pinned environment and version records",
+      "limit": "Static user-selected exports only. No install or host configuration changes.",
+      "rollback": "No persistent changes"
+    },
+    "session-ui": {
+      "action": "session-index",
+      "positive": "tests/test_session_view.py#test_ui",
+      "negative": "tests/test_session_view.py#test_scope_and_integrity",
+      "effect": "Offline HTML filters and recovery hints for a selected index; keyboard accessible without scripting",
+      "limit": "Ordinal numbers and counts only. No account UI, network or live edits.",
+      "rollback": "No persistent changes"
+    },
+    "capsule-import": {
+      "action": "exchange-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Restore a local Codex v1 capsule, rebind static image references and retain the original in the encrypted store",
+      "limit": "Selected images only, optional Pillow. Not the remote CLI or a new upstream export.",
+      "rollback": "exchange rollback; preserve encrypted originals"
+    },
+    "config-dual": {
+      "action": "config-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Run original local copies, skill scan and project rule generation with byte comparison",
+      "limit": "Detached project only, no host activation or hooks.",
+      "rollback": "config-rollback"
+    },
+    "row-repair": {
+      "action": "repair-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Diagnose tool records and orphan parents on a copy, with pinned originals and a reread of the repaired export",
+      "limit": "Detached copies only. Check both recovery text and receipt. No new tool responses in live profiles.",
+      "rollback": "Keep source and retain recovery directory"
+    },
+    "verified-config": {
+      "action": "config-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Cross-client projection, JSONC validation and review of excluded fields",
+      "limit": "Only allowed declarative fields, no live configuration changes.",
+      "rollback": "config-rollback"
+    },
+    "readback-clients": {
+      "action": "matrix-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Convert and reopen detached exports with explicit client identities, preserve original data for return through another format",
+      "limit": "No live registry or account changes. Lossy cases require explicit review.",
+      "rollback": "matrix-rollback"
+    },
+    "codex-diagnosis": {
+      "action": "repair-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Pinned native project, capacity and thread checks after an isolated client restart",
+      "limit": "Staged test profile, no account write or scheduled migration.",
+      "rollback": "Retain input and isolated profile"
+    },
+    "teleport-project": {
+      "action": "transcript-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Assign the isolated Codex project with the original Teleporter. Reopen through Codex and compare project, folder and session.",
+      "limit": "Only the checked client version, detached output and approved direction.",
+      "rollback": "Preserve the original and retain the independent destination."
+    },
+    "teleport-preview": {
+      "action": "transcript-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Run the agentswap dry run on a closed Codex source and compare with the conversion record.",
+      "limit": "Codex to Claude Code, no attachments. Tool events are not dialogue turns.",
+      "rollback": "No destination profile change."
+    },
+    "capsule-export": {
+      "action": "capsule-export-review",
+      "positive": null,
+      "negative": null,
+      "effect": "Export selected Codex v1 bytes and pictures via pinned agent-capsule functions. Check the original inspection and restore from an encrypted package.",
+      "limit": "Offline Go bridge, 1 to 128 selected static images. Private unencrypted journal ZIP. No profile database, complete CLI or remote use.",
+      "rollback": "Preserve the source. Withdraw the restored copy with exchange rollback."
+    },
+    "verified-harness": {
+      "action": "original-read",
+      "adapter": "codec-bound",
+      "positive": null,
+      "negative": null,
+      "effect": "Round-trip Chat Completions exports and paired tool calls through the txcript Simple WASM reader.",
+      "limit": "Closed Chat Completions only. No execution of tool calls or publication of a new upstream codec.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-release": {
+      "action": "txcript-pack-stage",
+      "adapter": "txcript-private-pack",
+      "positive": null,
+      "negative": null,
+      "effect": "Compare both 0.14.4 revisions, generate upstream notes, seal and reopen the installed npm/WASM release, verify search and codecs across update, rollback and restore.",
+      "limit": "Private npm package only. No CLI rebuild, version bump, publication, upstream tags or CI.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-digest": {
+      "action": "cozempic-preview",
+      "adapter": "cozempic-digest",
+      "positive": null,
+      "negative": null,
+      "effect": "Extract corrections with the original code and evaluate admission and deduplication in memory.",
+      "limit": "Closed Claude copy, anonymous counts only. No automatic learning or persisted rules.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-modes": {
+      "action": "modes-stage",
+      "adapter": "skein-offline-modes",
+      "positive": null,
+      "negative": null,
+      "effect": "Transfer pinned model aliases, current routing flags and provider identities to detached JSON and SQLite. Reopen using the original Skein reader.",
+      "limit": "Offline routing metadata only. Uses an inert gateway marker. No real endpoints, account settings, credentials or profile switches.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-reindex": {
+      "action": "claude-index-stage",
+      "adapter": "claude-index",
+      "positive": null,
+      "negative": null,
+      "effect": "Rebuild a local v1 session index with detached copies of main sessions, verify the project and identities, then reopen with the original session reader.",
+      "limit": "Rebuild absolute paths after a move. No encrypted hub re-registration, signing or live profile writes.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-handoff-preview": {
+      "action": "delivery-stage",
+      "adapter": "portable-handoff",
+      "positive": null,
+      "negative": null,
+      "effect": "Deliver closed sessions with a project and identity manifest. Reopen a moved copy independently using delivery-receive and an external manifest pin.",
+      "limit": "One recorded project per session, up to 32 exports. Original paths are metadata. No network, remote client or machine resume.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-session-rewrite": {
+      "action": "rewrite-stage",
+      "adapter": "detached-rewrite",
+      "positive": null,
+      "negative": null,
+      "effect": "Rebind the identity and workspace of closed histories to a new target and read the derived dialogue back.",
+      "limit": "Standalone text histories without inherited links or attachments. Never imported into a client profile.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-thread-diagnose": {
+      "action": "repair-stage",
+      "adapter": "codex-thread-recovery",
+      "positive": null,
+      "negative": null,
+      "effect": "Run the original diagnosis and reindex preview against a separately rebuilt and restarted Codex index.",
+      "limit": "Only a closed, pinned offline copy. No changes to the original thread or active index.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-thread-reindex-review": {
+      "action": "repair-stage",
+      "adapter": "codex-thread-recovery",
+      "positive": null,
+      "negative": null,
+      "effect": "Run the original diagnosis and reindex preview against a separately rebuilt and restarted Codex index.",
+      "limit": "Only a closed, pinned offline copy. No changes to the original thread or active index.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-custom-export": {
+      "action": "postgres-drill",
+      "adapter": "postgres-private",
+      "positive": null,
+      "negative": null,
+      "effect": "Create a PostgreSQL custom export, stop the source and verify tables, constraints and transactions after independent restore.",
+      "limit": "Only explicitly supplied synthetic rows and a locally created dump, never a service or caller SQL.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-isolated-restore": {
+      "action": "postgres-drill",
+      "adapter": "postgres-private",
+      "positive": null,
+      "negative": null,
+      "effect": "Create a PostgreSQL custom export, stop the source and verify tables, constraints and transactions after independent restore.",
+      "limit": "Only explicitly supplied synthetic rows and a locally created dump, never a service or caller SQL.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-transcript-stream": {
+      "action": "transcript-archive-stage",
+      "adapter": "stream-codec",
+      "positive": "tests/test_stream_codec.py#test_roundtrip",
+      "negative": "tests/test_stream_codec.py#test_resume_torn_tail_and_refuse_changed_checkpoint",
+      "effect": "Convert a closed Codex or Claude session incrementally to the other format with ordered identity, typed tool pairs, errors, images and verified resume. Retain the exact source.",
+      "limit": "256 MiB per stream, 32 MiB per line, 100000 records. Unmapped records remain in the archive. No Foundation execution.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-transcript-import": {
+      "action": "transcript-archive-stage",
+      "adapter": "transcript-archive",
+      "positive": null,
+      "negative": null,
+      "effect": "Read archived transession IR with the pinned Rust reader, project and reopen the output.",
+      "limit": "Supported historical IR only. No native client activation.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-tool-projection": {
+      "action": "transcript-archive-stage",
+      "adapter": "typed-tool-recovery",
+      "positive": null,
+      "negative": null,
+      "effect": "Restore typed names, inputs, results and error flags from a hash-bound companion and reopen the exact event pairs through transession.",
+      "limit": "Only paired events read by transession/v1. Text clients alone can lose types. Retain the companion and both pins. No tool execution.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-codex-to-claude": {
+      "action": "transcript-archive-stage",
+      "adapter": "bound-claude-projection",
+      "positive": null,
+      "negative": null,
+      "effect": "Reopen the normalized projection with embedded or explicitly bound local images. Preserve and verify removed user preambles separately and retain the original.",
+      "limit": "Supported inline images and explicitly selected flat image copies only. Never fetch network paths. Separate preambles remain inactive. Not a live client import.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-transcript-conversion": {
+      "action": "transcript-archive-stage",
+      "adapter": "transcript-archive",
+      "positive": null,
+      "negative": null,
+      "effect": "Read Codex patches, rewind Gemini and convert selected Cursor sessions from both supported SQLite layouts. Bind edit content, plans and local attachments. Register in isolated project databases and reopen through the original reader.",
+      "limit": "Only selected local records and bound assets. No replay of historical tools. Cursor application startup and interactive continuation remain unverified.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    },
+    "verified-source-parsing": {
+      "action": "transcript-archive-stage",
+      "adapter": "transcript-archive",
+      "positive": null,
+      "negative": null,
+      "effect": "Use pinned agentswap parsers on closed Codex, Claude and Gemini examples.",
+      "limit": "Limited to supported layouts and detached text events. No tool execution.",
+      "rollback": "Retain the source. No active profile changes. Keep the separately verified output or return to the original."
+    }
+  },
+  "sources": {
+    "skillsynchq/txcript": {
+      "entry": "cli/src/lib.rs",
+      "clients": [
+        "codex",
+        "claude",
+        "format-codecs"
+      ],
+      "profile": "codec",
+      "groups": {
+        "p": [
+          "harnesses",
+          "toCommon",
+          "fromCommon",
+          "searchTranscript"
+        ],
+        "s": [
+          "profile-export"
+        ],
+        "c": [
+          "query",
+          "session"
+        ],
+        "u": [
+          "mcp",
+          "corpus-check",
+          "harness",
+          "release"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "379ac8f359fbb97426ae2b32ae51f74a0fc7f10564d66cbb2a04b791c04f893f",
+      "blobs": 146,
+      "bytes": 5130399,
+      "snapshot": "8768c9df21b21a9b98a89e3b98d7ce9220183c0791156fc614d175bdc0766983",
+      "testPaths": 34,
+      "adapter": "txcript",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "package",
+        "folder": "node_modules/txcript",
+        "sha256": "dfa1b811bfb3459f4fe5eb8102a84c6c1c76a98b45e2ea824b2d58b8b53d82c2"
+      },
+      "reads": {
+        "searchTranscript": {
+          "operation": "txcript-search",
+          "entry": "pkg/txcript.js#searchTranscript",
+          "effect": "number of matching hits",
+          "positive": null,
+          "negative": null,
+          "limit": "Single in-memory query. No file discovery, CLI session, MCP or interactive picker.",
+          "receipts": [
+            "03f6720c9fbd29598cd5fa96e974162fd18848a507a6f98200330a9da84bc750",
+            "30b5ab80677dbb7a8458dcd961dae40dde6e62b0759019b79f97770f48201e60"
+          ],
+          "packageRevision": "c545075461a45edf609a252b8be932ad3a6c5052"
+        }
+      },
+      "routes": {
+        "query": "search",
+        "session": "history",
+        "mcp": "stdio",
+        "corpus-check": "corpus",
+        "harness": "codec-bound",
+        "release": "codec-bound"
+      },
+      "assessment": {
+        "harness": [
+          "secondary",
+          "shared-scoped"
+        ],
+        "release": [
+          "secondary",
+          "native-scoped"
+        ],
+        "corpus-check": [
+          "secondary",
+          "shared-scoped"
+        ],
+        "mcp": [
+          "priority",
+          "shared-scoped"
+        ],
+        "harnesses": [
+          "existing",
+          "native-scoped"
+        ],
+        "toCommon": [
+          "existing",
+          "native-scoped"
+        ],
+        "fromCommon": [
+          "existing",
+          "native-scoped"
+        ],
+        "searchTranscript": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "prerequisites": {},
+      "previousCoverage": {
+        "harness": "open",
+        "release": "open",
+        "harnesses": "partial",
+        "toCommon": "partial",
+        "fromCommon": "partial",
+        "corpus-check": "partial",
+        "searchTranscript": "partial",
+        "mcp": "partial"
+      },
+      "additionalChecks": {
+        "harnesses": "codec-bound",
+        "toCommon": "codec-bound",
+        "fromCommon": "codec-bound",
+        "corpus-check": "codec-bound",
+        "searchTranscript": "codec-query",
+        "mcp": "codec-mcp"
+      },
+      "operational": {
+        "harness": "verified-harness",
+        "release": "verified-release"
+      }
+    },
+    "Agentryx-ai/pass-the-thread": {
+      "entry": "src/cli.ts",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "parseRollout",
+          "codexRolloutToBridgeBundle",
+          "renderForwardClaudeTranscript"
+        ],
+        "s": [
+          "live-goal-write",
+          "cross-profile-apply"
+        ],
+        "c": [
+          "scan",
+          "plan",
+          "goal-plan",
+          "goal-readback",
+          "handoff",
+          "package",
+          "source-command-skills"
+        ],
+        "u": [
+          "import",
+          "matrix"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "3570f5acf942e57005eb14843e42a9a7a1950b7fb1df265620ed3fd8826d8810",
+      "blobs": 91,
+      "bytes": 1226863,
+      "snapshot": "e8c0be0b60327387be316a100bdf0318f308367d6ea47f37072f194ad71a144e",
+      "testPaths": 18,
+      "adapter": "threadpass",
+      "verifiedOS": [
+        "Windows",
+        "Linux (WSL)"
+      ],
+      "retest": {
+        "node": "24.24.0",
+        "passed": 18,
+        "failed": 0,
+        "skipped": 5,
+        "required": "Windows Codex Desktop 26.721.41059",
+        "requiredExecutableSha256": "39e9e041ea33ac34aad9578adfe660c5c7a6dc8f82620b77623960f9352a6ef3",
+        "logSha256": "b57d4f8f92bd4c5c6ad8cffc70f9d582aed13d71a4d394187f28f83b125ac657"
+      },
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "threadpass",
+        "sha256": "ea34347fb7c572b0255e46726382f22a523d4d716250e268ff57ae4cbdaf0183"
+      },
+      "routes": {
+        "scan": "list",
+        "plan": "exchange",
+        "goal-plan": "exchange",
+        "goal-readback": "exchange",
+        "handoff": "exchange",
+        "package": "exchange",
+        "import": "selected-import",
+        "matrix": "exchange",
+        "source-command-skills": "handoff-file"
+      },
+      "assessment": {
+        "source-command-skills": [
+          "secondary",
+          "shared-scoped"
+        ],
+        "import": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "matrix": [
+          "priority",
+          "shared-scoped"
+        ],
+        "parseRollout": [
+          "existing",
+          "native-scoped"
+        ],
+        "codexRolloutToBridgeBundle": [
+          "existing",
+          "native-scoped"
+        ],
+        "renderForwardClaudeTranscript": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "parseRollout": "partial",
+        "codexRolloutToBridgeBundle": "partial",
+        "renderForwardClaudeTranscript": "partial",
+        "import": "partial",
+        "matrix": "partial"
+      },
+      "additionalChecks": {
+        "parseRollout": "readback-clients",
+        "codexRolloutToBridgeBundle": "readback-clients",
+        "renderForwardClaudeTranscript": "readback-clients",
+        "import": "retained-context",
+        "matrix": "readback-clients"
+      }
+    },
+    "Ruya-AI/cozempic": {
+      "entry": "src/cozempic/cli.py",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "p": [
+          "diagnose",
+          "treat-gentle-preview",
+          "recap"
+        ],
+        "s": [
+          "dashboard",
+          "guard",
+          "guard-watchdog",
+          "init",
+          "post-compact",
+          "reload",
+          "self-update",
+          "treat-execute",
+          "uninstall"
+        ],
+        "c": [
+          "doctor",
+          "list",
+          "checkpoint"
+        ],
+        "u": [
+          "current",
+          "digest"
+        ],
+        "n": [
+          "formulary",
+          "completions",
+          "strategy",
+          "nudge",
+          "remind"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "ebdab7fb88d77b25eb9e01cf5dafe9b0572802a1f1faab8857475a5df80c7c38",
+      "blobs": 184,
+      "bytes": 3047692,
+      "snapshot": "2305c4950cd4c6299914ab0e3b93b3921a719d1fb2fbe56d2eac7b4a329ea084",
+      "testPaths": 106,
+      "adapter": [
+        "cozempic-diagnose",
+        "cozempic-review"
+      ],
+      "verifiedOS": [
+        "Windows",
+        "Linux (WSL)"
+      ],
+      "retest": {
+        "python": "3.12.16",
+        "passed": 37,
+        "failed": 0,
+        "compatibilityPass": 37,
+        "originalLogSha256": "8c4aae4e307b3f3eb747dfa6714e199b86f16bbd1a62f59f8f0b0e35efbc6963",
+        "compatibilityLogSha256": "785c3ee1dddfb0e766e072f1f4db44fc66d84f685b08c4d05d341decab9fd7ff",
+        "compatibilitySha256": "3c153d65572f22952e76d74b64a64ebc5e05d23d73eab882029d914f818993f0"
+      },
+      "runtime": {
+        "kind": "repair",
+        "adapter": "Ruya-AI--cozempic",
+        "sha256": "b8653678051f2fcb6495d91df97e6fc953bcbde8fecf7f36ef283d10f86c18c0"
+      },
+      "reads": {
+        "recap": {
+          "operation": "cozempic-recap",
+          "entry": "src/cozempic/recap.py#generate_recap",
+          "effect": "turn, topic and character counts and digest",
+          "positive": null,
+          "negative": null,
+          "limit": "Unmodified in-memory function. No recap text, output file, hook, live reload or latency guarantee.",
+          "receipts": [
+            "2aacdb19f95118f7cea8150122464d0e333ea3be2c11250af38b992db48044df",
+            "bca7fe93853f5a7ef46cb8fbd6c8b1506985ca8e6a8e598dbeca0b06d63c16c2"
+          ]
+        }
+      },
+      "routes": {
+        "doctor": "doctor",
+        "list": "list",
+        "current": "current",
+        "digest": "digest",
+        "checkpoint": "exchange",
+        "formulary": "formulary",
+        "completions": "formulary",
+        "strategy": "strategy",
+        "nudge": "notification",
+        "remind": "notification"
+      },
+      "assessment": {
+        "nudge": [
+          "secondary",
+          "native-scoped"
+        ],
+        "remind": [
+          "secondary",
+          "native-scoped"
+        ],
+        "current": [
+          "priority",
+          "shared-scoped"
+        ],
+        "digest": [
+          "priority",
+          "native-scoped"
+        ],
+        "diagnose": [
+          "existing",
+          "native-scoped"
+        ],
+        "treat-gentle-preview": [
+          "existing",
+          "native-scoped"
+        ],
+        "recap": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "diagnose": "partial",
+        "treat-gentle-preview": "partial",
+        "recap": "partial",
+        "current": "partial",
+        "digest": "partial"
+      },
+      "additionalChecks": {
+        "diagnose": "row-repair",
+        "treat-gentle-preview": "row-repair",
+        "current": "client-status"
+      },
+      "operational": {
+        "digest": "verified-digest"
+      }
+    },
+    "IMBurbank/fix-claude-session": {
+      "entry": "fix-claude-session.mjs",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "p": [
+          "tool-diagnose",
+          "tool-repair-review"
+        ],
+        "s": [
+          "inplace-rewrite"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "4640543c26735a58bf659666be7b673cdad29c0a521f53997d13789c958245bd",
+      "blobs": 6,
+      "bytes": 60543,
+      "snapshot": "14f827c2b63525ca86f1af30413aa85f42ef8978b7460f3acdd29ef9b3a76b67",
+      "testPaths": 0,
+      "adapter": [
+        "tool-diagnose",
+        "tool-repair-review"
+      ],
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "repair",
+        "adapter": "IMBurbank--fix-claude-session",
+        "sha256": "4dc52756df358c44ea516f4966816f6ed208f8cd97d8cce72d135ea4b5e1f99e"
+      },
+      "assessment": {
+        "tool-diagnose": [
+          "existing",
+          "native-scoped"
+        ],
+        "tool-repair-review": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "tool-diagnose": "partial",
+        "tool-repair-review": "partial"
+      },
+      "additionalChecks": {
+        "tool-diagnose": "row-repair",
+        "tool-repair-review": "row-repair"
+      }
+    },
+    "dyoshikawa/rulesync": {
+      "entry": "src/cli/program.ts",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "rulesync",
+      "groups": {
+        "p": [
+          "convert-dry-run",
+          "doctor"
+        ],
+        "s": [
+          "add",
+          "init",
+          "install",
+          "mcp",
+          "fetch",
+          "import",
+          "generate",
+          "convert-apply"
+        ],
+        "n": [
+          "docs",
+          "gitignore"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "9f5fce946cc26b062338b0e68ca72074383f5d14a79a4b8a6ce241d589e4182f",
+      "blobs": 2047,
+      "bytes": 33757838,
+      "snapshot": "5e9b63cf7dad0d20aecab8ea704a78121be562eff66359e350ce47239fd6234b",
+      "testPaths": 868,
+      "adapter": "rulesync-preview",
+      "verifiedOS": [
+        "Linux (WSL)"
+      ],
+      "runtime": {
+        "kind": "rulesync",
+        "sha256": "87fe9c47477905b7ed80e572bac9fcee960388069256ffbc76f6f8ef6f8254a4"
+      },
+      "reads": {
+        "doctor": {
+          "operation": "rulesync-doctor",
+          "entry": "dist/cli/index.js doctor --json --strict",
+          "effect": "diagnostic severity totals and validity",
+          "positive": null,
+          "negative": null,
+          "limit": "Single declarative JSON input with restricted keys. No project execution, hooks or generated rules.",
+          "receipts": [
+            "bcd65396cf22f9f6f503edeab8a4677aa8699a81ee7c20d234607734ea9fb386",
+            "082462b710307d26c1fe94ba700daca659a93668a504c5e56768565cf146cad7"
+          ]
+        }
+      },
+      "routes": {
+        "docs": "reference",
+        "gitignore": "reference"
+      },
+      "assessment": {
+        "convert-dry-run": [
+          "existing",
+          "native-scoped"
+        ],
+        "doctor": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "convert-dry-run": "partial",
+        "doctor": "partial"
+      }
+    },
+    "runkids/skillshare": {
+      "entry": "cmd/skillshare/main.go",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "p": [
+          "project-init",
+          "sync-copy"
+        ],
+        "s": [
+          "links",
+          "remote",
+          "auto-update"
+        ],
+        "n": [
+          "list",
+          "diff",
+          "audit"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "20038fb91fcb47eec30789c3535d8d08e3c69f3e36c266db5785875d794325b6",
+      "blobs": 3630,
+      "bytes": 106318305,
+      "snapshot": "17af937b781e958086744e40c5e55b7c5d375b12969103afbb95cdabdea35d0c",
+      "testPaths": 1258,
+      "adapter": "config-stage",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "config28/5/skillshare.exe",
+        "sha256": "df130ce4dfffc2dbbe35d19853c9fe27fc5c97d297ce2aec39542ef8594ce30e"
+      },
+      "routes": {
+        "list": "config",
+        "diff": "config",
+        "audit": "config"
+      },
+      "assessment": {
+        "project-init": [
+          "existing",
+          "native-scoped"
+        ],
+        "sync-copy": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "project-init": "partial",
+        "sync-copy": "partial"
+      },
+      "additionalChecks": {
+        "project-init": "config-dual",
+        "sync-copy": "config-dual"
+      }
+    },
+    "dariushoule/bonzobackup": {
+      "entry": "ghbackup.py",
+      "clients": [
+        "git"
+      ],
+      "profile": "rebuild",
+      "groups": {
+        "l": [
+          "github-backup",
+          "repository-mirror",
+          "settings-export"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "fb7debb3c400b182e9010c83bdde03cf0d57563eb279b3b21ef84f914074ffe6",
+      "blobs": 4,
+      "bytes": 26897,
+      "snapshot": "1a83ad719dc364c1ff8b8e9737a7235f76216b9b08a26bc7f8440ef76efc3260",
+      "testPaths": 0
+    },
+    "KanadeK/bundle-drill": {
+      "entry": "src/bundle_drill/cli.py",
+      "clients": [
+        "git",
+        "codex"
+      ],
+      "profile": "drill",
+      "groups": {
+        "a": [
+          "local-bundle",
+          "restore-copy"
+        ],
+        "t": [
+          "upstream-drill"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "3576baef95a0f41985e50937d6517dad3af7989509e8e123c06e25838d545120",
+      "blobs": 18,
+      "bytes": 39773,
+      "snapshot": "1034f9e39c6ce0ddc13375efbdecce2ba08ee5882161d4928fd845c90a7275f8",
+      "testPaths": 1,
+      "assessment": {
+        "upstream-drill": [
+          "secondary",
+          "blocked"
+        ],
+        "local-bundle": [
+          "existing",
+          "shared-scoped"
+        ],
+        "restore-copy": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "prerequisites": {
+        "upstream-drill": "Upstream redistribution and shared installation not cleared. Use the independent Git bundle check only."
+      },
+      "previousCoverage": {
+        "local-bundle": "partial",
+        "restore-copy": "partial"
+      },
+      "additionalChecks": {
+        "local-bundle": "local-refs",
+        "restore-copy": "local-refs"
+      }
+    },
+    "rogermmf/claude-migrator": {
+      "entry": "main.go",
+      "clients": [
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "s": [
+          "account-migration",
+          "credential-export",
+          "connection-inventory"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "1f6795d7839e0c64dc0d36e0d6803fa8774caedeca8a3f4821cdae779e3a3286",
+      "blobs": 36,
+      "bytes": 1865387,
+      "snapshot": "82dc5c9423eca257ac1b7e197fa057fb9a70b607dabc8a71f8754269e15f4d9d",
+      "testPaths": 1
+    },
+    "mirkobrombin/AgentTranscriptConverter": {
+      "entry": "src/run.fn",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "formats",
+      "groups": {
+        "a": [
+          "transcript-stream"
+        ],
+        "t": [
+          "Fount-runtime"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "166a22c2d2b496e4edfe5bc9a81623a4268d1f134eecd1741d0f8025e6c3e32d",
+      "blobs": 39,
+      "bytes": 191585,
+      "snapshot": "c5e0065a964bdee9a7523460137139921cc3c72428e25ff95a8b056105f83409",
+      "testPaths": 4,
+      "assessment": {
+        "Fount-runtime": [
+          "secondary",
+          "blocked"
+        ],
+        "transcript-stream": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "prerequisites": {
+        "Fount-runtime": "Legacy catalogue key. The pinned project actually requires foundationc and LLVM 21. No approved isolated toolchain available."
+      },
+      "previousCoverage": {
+        "transcript-stream": "partial"
+      },
+      "operational": {
+        "transcript-stream": "verified-transcript-stream"
+      }
+    },
+    "leofmarciano/agentctl": {
+      "entry": "crates/cli/src/main.rs",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "continuity",
+      "groups": {
+        "s": [
+          "provider-launch",
+          "plugin-execution"
+        ],
+        "u": [
+          "canonical-state"
+        ],
+        "c": [
+          "no-launch"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "0e80e89a2ec8d736af38bb0aefe41313eab4ef904f2b1181567106cb4947287b",
+      "blobs": 110,
+      "bytes": 1367273,
+      "snapshot": "e1bf697caa948cb8a6c1e134c58c1cb86c35d9b7a8b3e91666ce1690eeccfb94",
+      "testPaths": 7,
+      "assessment": {
+        "canonical-state": [
+          "priority",
+          "shared-scoped"
+        ],
+        "no-launch": [
+          "priority",
+          "shared-scoped"
+        ]
+      },
+      "routes": {
+        "canonical-state": "canonical",
+        "no-launch": "canonical"
+      },
+      "previousCoverage": {
+        "canonical-state": "partial"
+      },
+      "additionalChecks": {
+        "canonical-state": "client-status"
+      }
+    },
+    "aviadr1/claude-session-teleporter": {
+      "entry": "claude_sessions.py",
+      "clients": [
+        "claude",
+        "codex"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "plan_teleport",
+          "teleport_rows"
+        ],
+        "s": [
+          "host-profile-apply"
+        ],
+        "u": [
+          "ui",
+          "codex-project"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "4e24246d58154adaa0734a5f90745ab7bd3c3a3e67c3e406171aa308f64e63b3",
+      "blobs": 37,
+      "bytes": 1496521,
+      "snapshot": "9430f78ea29e6d9954b88395441f1fe71ef80f7e256e6a68edab7559cc39c4ef",
+      "testPaths": 17,
+      "adapter": "teleporter",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "teleporter",
+        "sha256": "dc9b4fde01c3e023a7ed069adb100b2eea026379b5da0f6cd6cad7386c2bf392"
+      },
+      "routes": {
+        "ui": "browser",
+        "codex-project": "selected-import"
+      },
+      "assessment": {
+        "ui": [
+          "secondary",
+          "shared-scoped"
+        ],
+        "codex-project": [
+          "conditional",
+          "native-scoped"
+        ],
+        "plan_teleport": [
+          "existing",
+          "native-scoped"
+        ],
+        "teleport_rows": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "ui": "partial",
+        "plan_teleport": "partial",
+        "teleport_rows": "partial",
+        "codex-project": "partial"
+      },
+      "additionalChecks": {
+        "ui": "session-ui",
+        "plan_teleport": "client-return",
+        "teleport_rows": "client-return",
+        "codex-project": "teleport-project"
+      }
+    },
+    "Sertelegger/claude-sesh-mover": {
+      "entry": "src/cli.ts",
+      "clients": [
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "encodeProjectPath"
+        ],
+        "s": [
+          "configure",
+          "delete",
+          "encrypt",
+          "escrow",
+          "hook-session-end",
+          "hook-session-start",
+          "init",
+          "pull",
+          "push",
+          "rekey",
+          "retire",
+          "trust",
+          "unlink",
+          "hub",
+          "hub-compact",
+          "hub-delete",
+          "hub-encrypt",
+          "hub-escrow",
+          "hub-init",
+          "hub-reindex",
+          "hub-rekey",
+          "hub-retire",
+          "hub-status",
+          "hub-trust",
+          "hub-unlink"
+        ],
+        "c": [
+          "browse",
+          "whereis",
+          "compact",
+          "export"
+        ],
+        "u": [
+          "status",
+          "import",
+          "migrate",
+          "reindex"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "8dff9a5e3f86448bf025ca7a90be00709d9952ffa897564106484fef455c876d",
+      "blobs": 527,
+      "bytes": 9358460,
+      "snapshot": "afdba3fae0380a8458402caf69cc14e1ed4b4f9bef8e7f0fe7a7cad15494cea9",
+      "testPaths": 95,
+      "adapter": "project-path",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "project-path",
+        "sha256": "e081c6b30483e77ecd6efdea7a67c30032ae58b2be230c6222200d3df4937ccc"
+      },
+      "positive": null,
+      "routes": {
+        "browse": "browser",
+        "whereis": "roots",
+        "status": "session-status",
+        "compact": "compact",
+        "export": "exchange",
+        "import": "selected-import",
+        "migrate": "selected-import",
+        "reindex": "selected-import"
+      },
+      "assessment": {
+        "status": [
+          "priority",
+          "shared-scoped"
+        ],
+        "import": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "migrate": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "reindex": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "encodeProjectPath": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "encodeProjectPath": "partial",
+        "status": "partial",
+        "import": "partial",
+        "migrate": "partial",
+        "reindex": "partial"
+      },
+      "additionalChecks": {
+        "encodeProjectPath": "claude-index",
+        "status": "client-status",
+        "import": "client-return",
+        "migrate": "client-return",
+        "reindex": "claude-index"
+      },
+      "operational": {
+        "reindex": "verified-reindex"
+      }
+    },
+    "inmzhang/transession": {
+      "entry": "src/cli.rs",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "formats",
+      "groups": {
+        "a": [
+          "transcript-import",
+          "tool-projection"
+        ],
+        "c": [
+          "source-errors"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "8f14854fb52bc05af86c6bcf2e427526aaef610a5c8d4e03f3fa5584fadb918e",
+      "blobs": 20,
+      "bytes": 157495,
+      "snapshot": "88441e5f50f248af62dfb5ca03572fbe3288000d659fa72e577b6a2afd38cb2e",
+      "testPaths": 5,
+      "routes": {
+        "source-errors": "doctor"
+      },
+      "prerequisites": {},
+      "assessment": {
+        "tool-projection": [
+          "existing",
+          "native-scoped"
+        ],
+        "transcript-import": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "additionalChecks": {
+        "tool-projection": "guarded-history"
+      },
+      "previousCoverage": {
+        "transcript-import": "partial",
+        "tool-projection": "partial"
+      },
+      "operational": {
+        "transcript-import": "verified-transcript-import",
+        "tool-projection": "verified-tool-projection"
+      }
+    },
+    "MisterBrookT/codex2claude": {
+      "entry": "bin/import-codex.sh",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "a": [
+          "codex-to-claude",
+          "normalize-claude"
+        ],
+        "s": [
+          "direct-profile-import"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "3f39e0f68b49b194647e1e712195c19ffedba942e0e9029f8a61f45109e88211",
+      "blobs": 10,
+      "bytes": 1756887,
+      "snapshot": "88b61969a111c712414a677f695f686ea18115ae7e5391da0ec3e6722b89b71c",
+      "testPaths": 0,
+      "nativeComparisons": {
+        "normalize-claude": "normalize-claude"
+      },
+      "prerequisites": {
+        "direct-profile-import": "Direct writes to user histories are excluded. Use a detached export."
+      },
+      "assessment": {
+        "codex-to-claude": [
+          "existing",
+          "native-scoped"
+        ],
+        "normalize-claude": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "additionalChecks": {
+        "codex-to-claude": "retained-context",
+        "normalize-claude": "claude-index"
+      },
+      "previousCoverage": {
+        "normalize-claude": "partial",
+        "codex-to-claude": "partial"
+      },
+      "operational": {
+        "codex-to-claude": "verified-codex-to-claude"
+      }
+    },
+    "FredrikAhman/claudeimportfromcodex": {
+      "entry": "src/codex_import.py",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "validate"
+        ],
+        "s": [
+          "import",
+          "move-account",
+          "repair",
+          "uninstall"
+        ],
+        "c": [
+          "list"
+        ],
+        "u": [
+          "status"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "bcbb41c0d6c4cbb9a2a21e7fe33e464f85ebfc2285ab023ea5ac620200014df3",
+      "blobs": 9,
+      "bytes": 139231,
+      "snapshot": "2732046c80ed0fafca16b7e4d814b35adf32604120f0a479fbf8ee167e0bcef5",
+      "testPaths": 1,
+      "adapter": "claudeimportfromcodex",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "claudeimportfromcodex",
+        "sha256": "fc52c865e520457b4830ef85f09a647385d2ae39db2de8938a4ff23a7bcea70f"
+      },
+      "routes": {
+        "list": "list",
+        "status": "session-status"
+      },
+      "assessment": {
+        "status": [
+          "priority",
+          "shared-scoped"
+        ],
+        "validate": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "validate": "partial",
+        "status": "partial"
+      },
+      "additionalChecks": {
+        "validate": "readback-clients",
+        "status": "client-status"
+      }
+    },
+    "builderpepc/agent-migrator": {
+      "entry": "agent_migrator/cli.py",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "formats",
+      "groups": {
+        "a": [
+          "transcript-conversion"
+        ],
+        "s": [
+          "move"
+        ],
+        "c": [
+          "list"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "4801c8babaaf0d93f3774faa5733c265c1bc088ee853238c49bd1680debb2205",
+      "blobs": 25,
+      "bytes": 305623,
+      "snapshot": "4c40713ae8d00efbc86cef94c12bdd2da8d3a17aa7655a5ff5de94a5efdeae57",
+      "testPaths": 3,
+      "routes": {
+        "list": "list"
+      },
+      "prerequisites": {
+        "move": "Moving a source history would modify the original profile. Only closed copies are allowed."
+      },
+      "assessment": {
+        "transcript-conversion": [
+          "existing",
+          "partial"
+        ]
+      },
+      "additionalChecks": {
+        "transcript-conversion": "readback-clients"
+      },
+      "previousCoverage": {
+        "transcript-conversion": "partial"
+      },
+      "operational": {
+        "transcript-conversion": "verified-transcript-conversion"
+      }
+    },
+    "connectwithprakash/agent-session-bridge": {
+      "entry": "src/session_bridge/cli.py",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "read_session",
+          "WRITERS.claude-code"
+        ],
+        "s": [
+          "register"
+        ],
+        "c": [
+          "inspect",
+          "convert"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "0adcdac662156c35c9a883b9b24b372da40417f64b0f2558bf54aecee1bc6d94",
+      "blobs": 105,
+      "bytes": 1713760,
+      "snapshot": "40f4ca8d1397a0ed777531df1ef2f69f97928cb1f49b220957f7a524b228d1b8",
+      "testPaths": 49,
+      "adapter": "session-bridge",
+      "verifiedOS": [
+        "Windows",
+        "Linux (WSL)"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "session-bridge",
+        "sha256": "ab1325fa9a96f44396f60a6f86118eebb84ac7b23fb68d764ea35c3e1ddee999"
+      },
+      "routes": {
+        "inspect": "preview",
+        "convert": "conversion"
+      },
+      "assessment": {
+        "read_session": [
+          "existing",
+          "native-scoped"
+        ],
+        "WRITERS.claude-code": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "read_session": "partial",
+        "WRITERS.claude-code": "partial"
+      },
+      "additionalChecks": {
+        "read_session": "readback-clients",
+        "WRITERS.claude-code": "readback-clients"
+      }
+    },
+    "nerln/claude-codex-bridge": {
+      "entry": "bin/agent-switch",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "claude_visible_message_rows"
+        ],
+        "s": [
+          "finalize",
+          "hook",
+          "install",
+          "launch",
+          "switch"
+        ],
+        "c": [
+          "doctor",
+          "history",
+          "show",
+          "prepare"
+        ],
+        "u": [
+          "status"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "83d6dd5539e721c5ea4c1ce91c0ce6bd153bfe8d56b743a19e050a0f5a3338ef",
+      "blobs": 21,
+      "bytes": 365663,
+      "snapshot": "6ecf4c8a8507645391ad37a69283a9cf4d6aa3cd53f40815d242e7781c65e7e4",
+      "testPaths": 4,
+      "adapter": "claude-codex-bridge",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "claude-codex-bridge",
+        "sha256": "12d6230af70e1851c4eeef8c7f18923d0032301f9c84ce794230ff797cb77e6c"
+      },
+      "routes": {
+        "doctor": "doctor",
+        "history": "history",
+        "show": "history",
+        "status": "session-status",
+        "prepare": "exchange"
+      },
+      "assessment": {
+        "status": [
+          "priority",
+          "shared-scoped"
+        ],
+        "claude_visible_message_rows": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "claude_visible_message_rows": "partial",
+        "status": "partial"
+      },
+      "additionalChecks": {
+        "claude_visible_message_rows": "claude-index",
+        "status": "client-status"
+      }
+    },
+    "DavidDingXu/agent-handoff": {
+      "entry": "internal/cli/cli.go",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "continuity",
+      "groups": {
+        "a": [
+          "session-rewrite"
+        ],
+        "c": [
+          "project-reference-transfer"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "9ea96a2bf1d48113a0837630d774f044483bc320d7abdb8abaa7d6443306fd26",
+      "blobs": 266,
+      "bytes": 62879014,
+      "snapshot": "63120730c58455d38b47bcaeac23f22286176a7fe3f14f734dcd3c32ad08aa1f",
+      "testPaths": 69,
+      "routes": {
+        "project-reference-transfer": "exchange"
+      },
+      "prerequisites": {},
+      "nativeComparisons": {
+        "session-rewrite": "rewrite-review"
+      },
+      "assessment": {
+        "session-rewrite": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "additionalChecks": {
+        "session-rewrite": "retained-context"
+      },
+      "previousCoverage": {
+        "session-rewrite": "partial"
+      },
+      "operational": {
+        "session-rewrite": "verified-session-rewrite"
+      }
+    },
+    "wan-you/skein": {
+      "entry": "skein/__main__.py",
+      "clients": [
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "ClaudeCodeSource.messages"
+        ],
+        "s": [
+          "edit-message",
+          "migrate",
+          "register",
+          "rename",
+          "web"
+        ],
+        "c": [
+          "list",
+          "search",
+          "show",
+          "export",
+          "export-batch"
+        ],
+        "u": [
+          "gui",
+          "modes"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "c428f860dad2dbad4409b7aa37925dc771352c88a2a941b04a74ebd25770de51",
+      "blobs": 22,
+      "bytes": 204455,
+      "snapshot": "0e821c52a2b2f7feb5f33ecab3cc8c5cff9a28b9f1523d08cb501808746b9b5f",
+      "testPaths": 0,
+      "adapter": "skein",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "skein",
+        "sha256": "4b624881f1959613aac173850f3bb2ac0e98e327cfb12f51de3605d54714cb03"
+      },
+      "routes": {
+        "list": "list",
+        "search": "search",
+        "show": "history",
+        "gui": "browser",
+        "export": "exchange",
+        "export-batch": "exchange",
+        "modes": "observations"
+      },
+      "assessment": {
+        "gui": [
+          "secondary",
+          "shared-scoped"
+        ],
+        "modes": [
+          "priority",
+          "native-scoped"
+        ],
+        "ClaudeCodeSource.messages": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "gui": "partial",
+        "ClaudeCodeSource.messages": "partial",
+        "modes": "partial"
+      },
+      "additionalChecks": {
+        "gui": "session-ui",
+        "ClaudeCodeSource.messages": "claude-index"
+      },
+      "operational": {
+        "modes": "verified-modes"
+      }
+    },
+    "achammah/claude-codex-converter": {
+      "entry": "converter/cli.py",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "a": [
+          "codex_to_claude",
+          "claude_to_codex"
+        ],
+        "s": [
+          "acquire",
+          "advance",
+          "apply",
+          "provision"
+        ],
+        "c": [
+          "detect",
+          "inspect",
+          "package",
+          "plan",
+          "stage",
+          "rollback",
+          "discover"
+        ],
+        "u": [
+          "status"
+        ],
+        "n": [
+          "patch-check"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "205925c7a785233aa11638844f3c8e29cbcd73a8051d0c7e0c5cdf2342fb9061",
+      "blobs": 107,
+      "bytes": 1369152,
+      "snapshot": "34832888b03bc3a591c549f48ff6eb19b6da00ec7f25d9983adf3f1e1cc1fe99",
+      "testPaths": 54,
+      "routes": {
+        "detect": "list",
+        "inspect": "preview",
+        "discover": "discover",
+        "package": "exchange",
+        "plan": "exchange",
+        "stage": "exchange",
+        "rollback": "exchange",
+        "status": "observations",
+        "patch-check": "git-series"
+      },
+      "assessment": {
+        "patch-check": [
+          "priority",
+          "native-scoped"
+        ],
+        "discover": [
+          "priority",
+          "shared-scoped"
+        ],
+        "status": [
+          "priority",
+          "shared-scoped"
+        ],
+        "codex_to_claude": [
+          "existing",
+          "shared-scoped"
+        ],
+        "claude_to_codex": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "nativeComparisons": {
+        "codex_to_claude": "converter",
+        "claude_to_codex": "converter"
+      },
+      "prerequisites": {
+        "acquire": "Provider workflows, provisioning and profile changes are outside the approved local codec operation.",
+        "advance": "Provider workflows, provisioning and profile changes are outside the approved local codec operation.",
+        "apply": "Provider workflows, provisioning and profile changes are outside the approved local codec operation.",
+        "provision": "Provider workflows, provisioning and profile changes are outside the approved local codec operation."
+      },
+      "previousCoverage": {
+        "codex_to_claude": "partial",
+        "claude_to_codex": "partial",
+        "status": "partial"
+      },
+      "additionalChecks": {
+        "codex_to_claude": "client-return",
+        "claude_to_codex": "client-return",
+        "status": "client-status"
+      }
+    },
+    "mgreau/zen": {
+      "entry": "internal/github/client.go",
+      "clients": [
+        "git",
+        "claude"
+      ],
+      "profile": "transfer",
+      "groups": {
+        "s": [
+          "remote-notification",
+          "launch"
+        ],
+        "u": [
+          "pr-worktrees"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "a3cc75467da04a95b28d949f4a2b012bd26b1db609ae60d51cbb16124d8ccb2b",
+      "blobs": 166,
+      "bytes": 1681375,
+      "snapshot": "ffb3485ef1ba64f35f5222a7e5166e06192ff491b77f002773ba84f402b36fd6",
+      "testPaths": 56,
+      "assessment": {
+        "pr-worktrees": [
+          "priority",
+          "shared-scoped"
+        ]
+      },
+      "routes": {
+        "pr-worktrees": "git-pr"
+      },
+      "previousCoverage": {
+        "pr-worktrees": "partial"
+      },
+      "additionalChecks": {
+        "pr-worktrees": "local-refs"
+      }
+    },
+    "z2z23n0/agent-capsule": {
+      "entry": "cmd/capsule/main.go",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "continuity",
+      "groups": {
+        "a": [
+          "local-export",
+          "local-import"
+        ],
+        "s": [
+          "remote-import"
+        ],
+        "c": [
+          "inspect",
+          "image-manifest",
+          "verify"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "565980d3a8e5dd22427b28007d07bb0f4d024e4f70e40f672560cee350f53f19",
+      "blobs": 47,
+      "bytes": 631148,
+      "snapshot": "c11954811b51a17a0556acdeae3cc09d6b2dbbce97219439e72da21ffc674654",
+      "testPaths": 5,
+      "routes": {
+        "inspect": "capsule",
+        "image-manifest": "capsule",
+        "verify": "restore-verify"
+      },
+      "assessment": {
+        "verify": [
+          "priority",
+          "shared-scoped"
+        ],
+        "local-import": [
+          "existing",
+          "shared-scoped"
+        ],
+        "local-export": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "prerequisites": {
+        "local-export": "Offline Go bridge, 1 to 128 selected static images. Private unencrypted journal ZIP. No profile database, complete CLI or remote use.",
+        "local-import": "Codex v1 still images in a separate encrypted restore. No live profile or remote import.",
+        "remote-import": "Fetching from an external capsule endpoint needs a separately approved source and data scope."
+      },
+      "previousCoverage": {
+        "local-import": "partial",
+        "local-export": "partial"
+      },
+      "additionalChecks": {
+        "local-import": "capsule-import",
+        "local-export": "capsule-export"
+      }
+    },
+    "alexei-led/resume-from": {
+      "entry": "src/host/cli/args.ts",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "a": [
+          "transcript-transfer"
+        ],
+        "c": [
+          "tool-body-loss",
+          "readback"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "171a4845981f7a8b20a6f39a705fcc8621312d1e66da4ea44483b8b6a3f533d7",
+      "blobs": 284,
+      "bytes": 2614100,
+      "snapshot": "ff85704167406ca48c995f3989bd02a86712ec5654acd8d6fd270dbd9f8dba0e",
+      "testPaths": 113,
+      "routes": {
+        "tool-body-loss": "exchange",
+        "readback": "exchange"
+      },
+      "nativeComparisons": {
+        "transcript-transfer": "loss-review"
+      },
+      "assessment": {
+        "transcript-transfer": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "transcript-transfer": "partial"
+      },
+      "additionalChecks": {
+        "transcript-transfer": "guarded-history"
+      }
+    },
+    "Enderfga/cc-codex-switch": {
+      "entry": "scripts/agent_switch.py",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "load_claude"
+        ],
+        "s": [
+          "switch"
+        ],
+        "c": [
+          "list",
+          "to-agy",
+          "to-claude",
+          "to-codex"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "114c44956568fd512435170d229e5434127cc8d53a9ff398b984d365b92829f5",
+      "blobs": 7,
+      "bytes": 198371,
+      "snapshot": "00a58a65380eeb86581b99c74edd8d2239458266885c811aca95a8e913a06d99",
+      "testPaths": 0,
+      "adapter": "cc-codex-switch",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "cc-codex-switch",
+        "sha256": "54a1660625c396adec58764ca50f10b7f53c14def6de538ab10683add5ca26ad"
+      },
+      "routes": {
+        "list": "list",
+        "to-agy": "conversion",
+        "to-claude": "conversion",
+        "to-codex": "conversion"
+      },
+      "assessment": {
+        "load_claude": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "load_claude": "partial"
+      },
+      "additionalChecks": {
+        "load_claude": "readback-clients"
+      }
+    },
+    "bojieli/agentswap": {
+      "entry": "cmd/agentswap/main.go",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "teleport-dry-run"
+        ],
+        "s": [
+          "live-teleport"
+        ],
+        "c": [
+          "child-session-comparison"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "611af7e8ada7b1fa7a3b14a444fd1291197c34ad63caaaa3495400ae9f6445bb",
+      "blobs": 136,
+      "bytes": 1673459,
+      "snapshot": "2a6307132553507a50fff450ecf4c167d5cd081670990a787d9266c19cbdb6fc",
+      "testPaths": 35,
+      "adapter": "codex-branch",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "transcript28/agentswap.exe",
+        "sha256": "09b21a0cbeaa0a3046090cc44993c484424d30caa3422ae8569228aa310bee06"
+      },
+      "positive": null,
+      "routes": {
+        "child-session-comparison": "exchange"
+      },
+      "assessment": {
+        "teleport-dry-run": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "teleport-dry-run": "partial"
+      },
+      "additionalChecks": {
+        "teleport-dry-run": "teleport-preview"
+      }
+    },
+    "nimishgj/agentswap": {
+      "entry": "crates/agentswap-tui/src/main.rs",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "a": [
+          "tool-mapping",
+          "source-parsing"
+        ],
+        "c": [
+          "tui"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "c0d55e9a0bc0525b6419c29ab046d558a31e2c9f31c85d317f41bd830680fbf7",
+      "blobs": 32,
+      "bytes": 9320691,
+      "snapshot": "84afdf85d7afac1782d497f639b94f2b81eec963b3ca6e9fd6a54a1a167b7deb",
+      "testPaths": 2,
+      "routes": {
+        "tui": "browser"
+      },
+      "nativeComparisons": {
+        "tool-mapping": "tool-schema"
+      },
+      "prerequisites": {},
+      "assessment": {
+        "tool-mapping": [
+          "existing",
+          "shared-scoped"
+        ],
+        "source-parsing": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "tool-mapping": "partial",
+        "source-parsing": "partial"
+      },
+      "additionalChecks": {
+        "tool-mapping": "guarded-history",
+        "source-parsing": "guarded-history"
+      },
+      "operational": {
+        "source-parsing": "verified-source-parsing"
+      }
+    },
+    "Jettlin927/agentcarry": {
+      "entry": "src/cli.ts",
+      "clients": [
+        "codex"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "CodexSourceReader.capture"
+        ],
+        "c": [
+          "snapshot-restore"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "fee166bfd0e985864fa833085d7d1e4b9d3feda1d870ddf80ff434aeb95a2463",
+      "blobs": 338,
+      "bytes": 2031721,
+      "snapshot": "47c6be0205eff7cf565746eff598e3e0e51bf065785f8bdf82bbf06e58fefdbb",
+      "testPaths": 41,
+      "adapter": "prefix",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "prefix",
+        "sha256": "1dccded877ac922cdc194ab921e82f7971cc8c5fae0f7d261f4fbb43b27f6d50"
+      },
+      "positive": null,
+      "routes": {
+        "snapshot-restore": "exchange"
+      },
+      "assessment": {
+        "CodexSourceReader.capture": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "CodexSourceReader.capture": "partial"
+      },
+      "additionalChecks": {
+        "CodexSourceReader.capture": "retained-context"
+      }
+    },
+    "saieeshb/unabridged": {
+      "entry": "bin/unabridged.mjs",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "readCodexRecords",
+          "readJsonl",
+          "loadCodexSession",
+          "loadSession"
+        ],
+        "s": [
+          "plugin-activation"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "5afc29dc7b2e1c3af51bae7c360095cffc7cab03fe7f7a5133b740e3aaf60624",
+      "blobs": 50,
+      "bytes": 1055532,
+      "snapshot": "527baf84020f5f728bc37522f382887a37b61289c8439cf355da735bda48d194",
+      "testPaths": 3,
+      "adapter": "archive",
+      "verifiedOS": [
+        "Linux (WSL)"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "archive",
+        "sha256": "cb8f51cfadabad938dbc4b26b731394ecfa19135d6f86d8cfb13fb374930d885"
+      },
+      "assessment": {
+        "readCodexRecords": [
+          "existing",
+          "native-scoped"
+        ],
+        "readJsonl": [
+          "existing",
+          "native-scoped"
+        ],
+        "loadCodexSession": [
+          "existing",
+          "native-scoped"
+        ],
+        "loadSession": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "readCodexRecords": "partial",
+        "readJsonl": "partial",
+        "loadCodexSession": "partial",
+        "loadSession": "partial"
+      },
+      "additionalChecks": {
+        "readCodexRecords": "readback-clients",
+        "readJsonl": "readback-clients",
+        "loadCodexSession": "readback-clients",
+        "loadSession": "readback-clients"
+      }
+    },
+    "liwala/session-porter": {
+      "entry": "src/transfer.ts",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "a": [
+          "transfer"
+        ],
+        "s": [
+          "fork",
+          "continue"
+        ],
+        "c": [
+          "adapters",
+          "doctor",
+          "list",
+          "search",
+          "show",
+          "stats",
+          "export",
+          "handoff",
+          "summary"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "76d8c6a5b2e7ddfc325bffe73b5210f29eef2dcf4e2d0c653c4f065ecee4480c",
+      "blobs": 23,
+      "bytes": 161521,
+      "snapshot": "0743f607a26bd632bc3d4a1918db1b2ca4fbc94e78e43292040a44ec86da91ad",
+      "testPaths": 1,
+      "routes": {
+        "adapters": "list",
+        "doctor": "doctor",
+        "list": "list",
+        "search": "search",
+        "show": "history",
+        "stats": "stats",
+        "summary": "summary",
+        "export": "exchange",
+        "handoff": "exchange"
+      },
+      "assessment": {
+        "summary": [
+          "priority",
+          "shared-scoped"
+        ],
+        "transfer": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "nativeComparisons": {
+        "transfer": "porter-review"
+      },
+      "prerequisites": {
+        "fork": "Opening a new live client session or continuing an existing conversation is outside the offline porter rehearsal.",
+        "continue": "Opening a new live client session or continuing an existing conversation is outside the offline porter rehearsal."
+      },
+      "previousCoverage": {
+        "transfer": "partial"
+      },
+      "additionalChecks": {
+        "transfer": "client-return"
+      }
+    },
+    "bohdanpodvirnyi/agent-session-bridge": {
+      "entry": "packages/cli/src/index.ts",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "p": [
+          "convertCodexItemToNormalized",
+          "convertClaudeLineToNormalized"
+        ],
+        "s": [
+          "session-hooks"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "4b21d32f862fa69b0e57351495856bba5504de44365bbdd5a492ab36a0f9585b",
+      "blobs": 89,
+      "bytes": 5473696,
+      "snapshot": "ce94de712d94544f4d214db4b31037c6b8fd29fb00285ea0ab6191a2176fed06",
+      "testPaths": 29,
+      "adapter": "blocks",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "transcript",
+        "adapter": "blocks",
+        "sha256": "8aa808decc40069a000214d5c0f1153f5cd3f8e005a15913300a744ee40d808f"
+      },
+      "assessment": {
+        "convertCodexItemToNormalized": [
+          "existing",
+          "native-scoped"
+        ],
+        "convertClaudeLineToNormalized": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "convertCodexItemToNormalized": "partial",
+        "convertClaudeLineToNormalized": "partial"
+      },
+      "additionalChecks": {
+        "convertCodexItemToNormalized": "guarded-history",
+        "convertClaudeLineToNormalized": "guarded-history"
+      }
+    },
+    "ostiums/codex-resume": {
+      "entry": "leftoff.py",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "p": [
+          "list"
+        ],
+        "s": [
+          "autosync",
+          "global",
+          "import",
+          "resume",
+          "sync",
+          "update"
+        ],
+        "c": [
+          "preview"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "b38b79d683d26ae8bc757e2f6a674dd867684898c5b8d350f8a7bdcf5e47f1ce",
+      "blobs": 16,
+      "bytes": 7010342,
+      "snapshot": "a6864f6de917aa93dd444eb3a831233fb813d142b0339cb2f4c69fb8573b6264",
+      "testPaths": 1,
+      "adapter": [
+        "leftoff-list"
+      ],
+      "verifiedOS": [
+        "Windows",
+        "Linux (WSL)"
+      ],
+      "runtime": {
+        "kind": "repair",
+        "adapter": "ostiums--codex-resume",
+        "sha256": "3aa05d256769daebb949380abe7f7e48a97ddd7d82d259329d43ab73d2a81034"
+      },
+      "routes": {
+        "preview": "preview"
+      },
+      "assessment": {
+        "list": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "list": "partial"
+      },
+      "additionalChecks": {
+        "list": "codex-diagnosis"
+      }
+    },
+    "hatcheck/hatcheck": {
+      "entry": "crates/hatcheck/src/cli.rs",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "s": [
+          "multi-account-launch",
+          "profile-switch"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "1d47da7f6d9862320397e73c174934f0cfc00c57b448d02d7b10ff7406d75555",
+      "blobs": 242,
+      "bytes": 3704960,
+      "snapshot": "35432bb8140e8bd15207c8ff63f8810b6bc88b274900217a457eee3c29126895",
+      "testPaths": 43
+    },
+    "zhaoSimonone/codex-thread-recovery": {
+      "entry": "bin/codex-thread-recovery.js",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "p": [
+          "thread-diagnose",
+          "thread-reindex-review"
+        ],
+        "s": [
+          "repair-model",
+          "reindex-apply"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "c8c2e3f10f658fbd445ad6c809ab1568950c3425d56763138e1c31da67a75511",
+      "blobs": 14,
+      "bytes": 31380,
+      "snapshot": "1844d4e0d1c191bf4ec4b324f33281ea7c7a4547ef1e5b4b1dc93756bd5cb2a5",
+      "testPaths": 1,
+      "adapter": [
+        "thread-diagnose",
+        "thread-reindex-review"
+      ],
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "repair",
+        "adapter": "zhaoSimonone--codex-thread-recovery",
+        "sha256": "de3a9557da4d62652a3460a1f6011f41d7e58ea57522ae56a1ac983a0af6b8c9"
+      },
+      "additionalChecks": {
+        "thread-diagnose": "snapshot-consistency",
+        "thread-reindex-review": "sqlite-rebuild"
+      },
+      "assessment": {
+        "thread-diagnose": [
+          "existing",
+          "native-scoped"
+        ],
+        "thread-reindex-review": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "prerequisites": {},
+      "previousCoverage": {
+        "thread-diagnose": "partial",
+        "thread-reindex-review": "partial"
+      },
+      "operational": {
+        "thread-diagnose": "verified-thread-diagnose",
+        "thread-reindex-review": "verified-thread-reindex-review"
+      }
+    },
+    "JasirVoriya/codex-session-recovery-cli": {
+      "entry": "bin/codex-session-recovery.js",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "a": [
+          "scan"
+        ],
+        "u": [
+          "ui",
+          "repair-state",
+          "migrate",
+          "rollback"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "934accaf119d1783e281506bcd9dbc85d593f230e01932be8172b147c1dd45fc",
+      "blobs": 45,
+      "bytes": 321970,
+      "snapshot": "d92fd870a7cf5091fa372a1dee58d463b5e12720982d18e8c62cfd66f95d28ee",
+      "testPaths": 7,
+      "routes": {
+        "ui": "browser",
+        "repair-state": "selected-import",
+        "migrate": "selected-import",
+        "rollback": "selected-import"
+      },
+      "assessment": {
+        "ui": [
+          "secondary",
+          "shared-scoped"
+        ],
+        "repair-state": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "migrate": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "rollback": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "scan": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "additionalChecks": {
+        "scan": "snapshot-consistency",
+        "ui": "session-ui",
+        "repair-state": "sqlite-rebuild",
+        "migrate": "sqlite-rebuild",
+        "rollback": "sqlite-rebuild"
+      },
+      "previousCoverage": {
+        "ui": "partial",
+        "scan": "partial",
+        "repair-state": "partial",
+        "migrate": "partial",
+        "rollback": "partial"
+      }
+    },
+    "hj01857655/codex-doctor": {
+      "entry": "apps/cli/src/main.rs",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "l": [
+          "scan",
+          "diagnose",
+          "gui"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "1d8e6889b44d30f35a60ff1e8d03cea34701333b984a9369ecfca014af7a82c0",
+      "blobs": 60,
+      "bytes": 475061,
+      "snapshot": "7516ae4ca83a40a9e4a53a0d3ab158d85e5a80fb8e80139d31c750db8c0f22d2",
+      "testPaths": 21
+    },
+    "agustif/codex-recover": {
+      "entry": "bin/codex-recover",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "a": [
+          "recovery-preview"
+        ],
+        "u": [
+          "interactive-patch"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "86af26cb05f3f0adaaf5ae831fb277c184d322c3df568767818e6a1728a572b1",
+      "blobs": 37,
+      "bytes": 227269,
+      "snapshot": "f3762053a1cc0c29de6a39e8907a1dc580588946a4a4c9a90097438b0b5982f8",
+      "testPaths": 8,
+      "assessment": {
+        "interactive-patch": [
+          "conditional",
+          "shared-scoped"
+        ],
+        "recovery-preview": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "routes": {
+        "interactive-patch": "patch-rehearsal"
+      },
+      "previousCoverage": {
+        "recovery-preview": "partial",
+        "interactive-patch": "partial"
+      },
+      "additionalChecks": {
+        "recovery-preview": "patch-recover",
+        "interactive-patch": "patch-recover"
+      }
+    },
+    "jerrinbright/codex-config": {
+      "entry": "README.md",
+      "clients": [
+        "codex"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "l": [
+          "skill-pack",
+          "config-restore"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "9f60710ef1657af76ededf1a506067365ab2e40e6109772f53f26ae0fdc35d1c",
+      "blobs": 116,
+      "bytes": 480015,
+      "snapshot": "335ecffa444421f1c30b46c391c697d9ea12a77a4ef489b4b84ecacc674182e9",
+      "testPaths": 0
+    },
+    "ymonster/cc_jsonl_fix": {
+      "entry": "repair_jsonl.py",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "p": [
+          "parent-chain-dry-run"
+        ],
+        "s": [
+          "inplace-jsonl-repair"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "d4258c7e1bad92d4a1e221d41eba7304276effc9b231505a7c4453e3d1a3c35d",
+      "blobs": 8,
+      "bytes": 38105,
+      "snapshot": "ecb67766e8a5b181531e6e072bfa1481b1a222a9ca75808940ba9bec371ab53f",
+      "testPaths": 0,
+      "adapter": [
+        "parent-chain"
+      ],
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "repair",
+        "adapter": "ymonster--cc_jsonl_fix",
+        "sha256": "5e8f58d91ca9f74951adeb9f3358d7d511e321f3f46abe74b5bc3d5a4a8d848c"
+      },
+      "assessment": {
+        "parent-chain-dry-run": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "parent-chain-dry-run": "partial"
+      },
+      "additionalChecks": {
+        "parent-chain-dry-run": "claude-index"
+      }
+    },
+    "kolkov/ccdiag": {
+      "entry": "cmd/ccdiag/main.go",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "p": [
+          "json-diagnosis",
+          "recovery-copy"
+        ],
+        "s": [
+          "proxy"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "de202483bd3d9afc03968e8ecd9e2f7c01bcf4a76c5a5ed6e7c58fef8eed3e42",
+      "blobs": 24,
+      "bytes": 121916,
+      "snapshot": "7eb84d4d642b8534499a1b2bb8b2b9a68367b8b2bac662a13232857e5b9aedb5",
+      "testPaths": 4,
+      "adapter": [
+        "ccdiag",
+        "ccdiag-recovery"
+      ],
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "recovery28/ccdiag.exe",
+        "sha256": "9fbaf37c00ce10eb6c32fe778b8c1d7bf1318cfa70d1f722694ca56cf3cab907"
+      },
+      "assessment": {
+        "json-diagnosis": [
+          "existing",
+          "native-scoped"
+        ],
+        "recovery-copy": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "json-diagnosis": "partial",
+        "recovery-copy": "partial"
+      },
+      "additionalChecks": {
+        "json-diagnosis": "row-repair",
+        "recovery-copy": "row-repair"
+      }
+    },
+    "dvg-p4/claude-code-jsonl-tools": {
+      "entry": "diagnose.py",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "l": [
+          "diagnose",
+          "slim",
+          "active_time",
+          "analyze_conversation",
+          "analyze_sizes"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "460aacae657c57a34c862894b6bfbcfe2670b293bd3a561ef7e8c02331168e08",
+      "blobs": 18,
+      "bytes": 99609,
+      "snapshot": "10ced505d9276eaa29fb4bf37398c9116de90d016bed08e713674962080f74f8",
+      "testPaths": 1
+    },
+    "S40911120/recensa": {
+      "entry": "backend/src/server.js",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "s": [
+          "start-service"
+        ],
+        "c": [
+          "transcript-browser"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "3d12a50cb77673aa25128fe00b80fe8feb2cbda7e4e28380fdb871275bec0501",
+      "blobs": 141,
+      "bytes": 11445083,
+      "snapshot": "a4503372252b72144f813a0f22f6b6c1672a53e62ffe1c7b72ee903e336f7c4d",
+      "testPaths": 15,
+      "routes": {
+        "transcript-browser": "browser"
+      }
+    },
+    "neilberkman/ccrider": {
+      "entry": "cmd/ccrider/main.go",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "s": [
+          "serve",
+          "mcp"
+        ],
+        "c": [
+          "list",
+          "search",
+          "export"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "c6c1f843e63261213e48c0c70a134c908e4b063c1a288c15687d3e3063453cbd",
+      "blobs": 231,
+      "bytes": 1628207,
+      "snapshot": "269495128d4973ba0cf42f55b7a9b1656e2d7570e4cc0144931e5f864127d162",
+      "testPaths": 83,
+      "routes": {
+        "list": "list",
+        "search": "search",
+        "export": "exchange"
+      }
+    },
+    "utensils/claudex": {
+      "entry": "crates/scriber-cli/src/main.rs",
+      "clients": [
+        "claude"
+      ],
+      "profile": "claude",
+      "groups": {
+        "s": [
+          "live-monitor"
+        ],
+        "c": [
+          "session-history",
+          "usage-statistics"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "0639b4bbd1f6f822e612457e73123b555280b59a0c5f10d1c74269493ea72d18",
+      "blobs": 168,
+      "bytes": 3558694,
+      "snapshot": "4ca1007c9ca356436e4b918e517fc04d208a6f95217b38d57e98f91c28cd2e54",
+      "testPaths": 21,
+      "routes": {
+        "session-history": "history",
+        "usage-statistics": "stats"
+      }
+    },
+    "dallay/agentsync": {
+      "entry": "src/main.rs",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "p": [
+          "audit-all-json"
+        ],
+        "s": [
+          "symlink-apply"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "7d79312451547d1949cfed64b768f6b3f614a42f04c8a545c9b18ff0b17675a4",
+      "blobs": 696,
+      "bytes": 9438597,
+      "snapshot": "7b567f24fc18b7d8f9570681f0e7e3b8e05e8ef390785c25b5543ba2a5a6a59f",
+      "testPaths": 212,
+      "adapter": "config-stage",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "config28/45/agentsync.exe",
+        "sha256": "6b3b1eda5423aaabe0ba8bcc8c7698b081b5ce851dd1ee4cb10fd28c651e4610"
+      },
+      "assessment": {
+        "audit-all-json": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "audit-all-json": "partial"
+      },
+      "additionalChecks": {
+        "audit-all-json": "config-dual"
+      }
+    },
+    "chrisleekr/agentsync": {
+      "entry": "src/cli.ts",
+      "clients": [
+        "codex",
+        "claude",
+        "copilot"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "s": [
+          "vault-sync",
+          "git-writer"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "721717040941bcc755757451d394f06bf3214b7cbd12c5cd375e4c6c5e07a970",
+      "blobs": 263,
+      "bytes": 3290087,
+      "snapshot": "305904caf4e87f8f3ed838c3d30961a23f98b329286cde18136393a48295c987",
+      "testPaths": 121
+    },
+    "chasepd/AgentSync": {
+      "entry": "crates/agentsync-cli/src/main.rs",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "p": [
+          "project-rule-generation"
+        ],
+        "s": [
+          "hooks",
+          "mcp"
+        ],
+        "n": [
+          "scan"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "9c2ebf0e8b053e871aafa44fab08352b44583b6b310d7767bbdd3c73c8a59113",
+      "blobs": 56,
+      "bytes": 616054,
+      "snapshot": "a6334b606086ba520788efd42ff52a9a481ab07622d6c345b50499ef83628e89",
+      "testPaths": 7,
+      "adapter": "config-stage",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "config28/47/agentsync.exe",
+        "sha256": "f8de9d8c6491a530e8772d341b7a9b38a584e086247ac1a84cfcbfccb21b7489"
+      },
+      "routes": {
+        "scan": "config"
+      },
+      "assessment": {
+        "project-rule-generation": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "project-rule-generation": "partial"
+      },
+      "additionalChecks": {
+        "project-rule-generation": "config-dual"
+      }
+    },
+    "liamdmcgarrigle/agent-config-sync": {
+      "entry": "SKILL.md",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "a": [
+          "project-rules",
+          "host-projection"
+        ],
+        "s": [
+          "global-links"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "b5e4e5c16fc1cf8118a9e8b32e1636770b855a43019e5fd1ba29d28454b801e9",
+      "blobs": 4,
+      "bytes": 17972,
+      "snapshot": "372e24a1f644958c51e2c1eadef6e5ed043942a1458efdfd61c1eff3edb18460",
+      "testPaths": 0,
+      "assessment": {
+        "host-projection": [
+          "existing",
+          "shared-scoped"
+        ],
+        "project-rules": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "host-projection": "partial",
+        "project-rules": "partial"
+      },
+      "additionalChecks": {
+        "host-projection": "mcp-config",
+        "project-rules": "verified-config"
+      }
+    },
+    "supermodo/skills": {
+      "entry": "skills/config/scripts/jsonc.ts",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "s": [
+          "model-delegation",
+          "global-installer"
+        ],
+        "u": [
+          "jsonc-config"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "8773e8d73bd684c4bfc80db3cf9e04dbb0f880301a4564153e469648d6d09ef7",
+      "blobs": 262,
+      "bytes": 1470193,
+      "snapshot": "1e7ce7571273f930d083bed385318f08a4c7689923c14d3a02551c112e75234c",
+      "testPaths": 96,
+      "routes": {
+        "jsonc-config": "project-jsonc"
+      },
+      "assessment": {
+        "jsonc-config": [
+          "priority",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "jsonc-config": "partial"
+      },
+      "additionalChecks": {
+        "jsonc-config": "verified-config"
+      }
+    },
+    "haikalthrq/ai-skill-portable": {
+      "entry": "scripts/backup.py",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "l": [
+          "backup",
+          "migrate",
+          "restore",
+          "rollback",
+          "run",
+          "upgrade-context-opt",
+          "verify"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "48f370582b2a037c2e894e9cc6dd3ad15d7bcdc89a1d0454c465df96347a1f0a",
+      "blobs": 984,
+      "bytes": 11219697,
+      "snapshot": "84d356067cc83efdc397ebd4698acfcf098006c36e2450fb75e04a3389e77b80",
+      "testPaths": 8
+    },
+    "viteinfinite/sync-skills": {
+      "entry": "bin/sync-skills.ts",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "l": [
+          "list",
+          "sync"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "11afac33a6c6acbd4bdcabbe7660e15849156c6da66ab32cd6502da3731c5ae2",
+      "blobs": 291,
+      "bytes": 999136,
+      "snapshot": "53bcb93789c005b10e455ff6bed0f831cc8f852745ac9a8ef3405be01fbe75a8",
+      "testPaths": 41
+    },
+    "ryanreh99/skills-sync": {
+      "entry": "src/index.js",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "configuration",
+      "groups": {
+        "s": [
+          "init",
+          "apply",
+          "import",
+          "export",
+          "remove",
+          "sync",
+          "unlink",
+          "upstream",
+          "workspace",
+          "add-skill",
+          "add-hook",
+          "add-command",
+          "add-mcp",
+          "profile"
+        ],
+        "c": [
+          "diff",
+          "inspect",
+          "inventory",
+          "list",
+          "search"
+        ],
+        "u": [
+          "doctor",
+          "drift"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "734aa41f6c2f58b370f1013c6b9f3498edc16bca0d5c27dd6eecd0a838bac2f6",
+      "blobs": 238,
+      "bytes": 1875270,
+      "snapshot": "53a9b21aaa666be38f20df2096dd44c65b7fbfc585b5d950d221552f90c1e6df",
+      "testPaths": 48,
+      "routes": {
+        "diff": "skill",
+        "inspect": "skill",
+        "inventory": "skill",
+        "list": "skill",
+        "search": "skill",
+        "doctor": "skill-health",
+        "drift": "skill-health"
+      },
+      "assessment": {
+        "doctor": [
+          "priority",
+          "shared-scoped"
+        ],
+        "drift": [
+          "priority",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "doctor": "partial",
+        "drift": "partial"
+      },
+      "additionalChecks": {
+        "doctor": "skill-update",
+        "drift": "skill-update"
+      }
+    },
+    "hyperi-io/repo-backup": {
+      "entry": "src/main.py",
+      "clients": [
+        "git"
+      ],
+      "profile": "rebuild",
+      "groups": {
+        "a": [
+          "local-backup"
+        ],
+        "s": [
+          "hosted-backup"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "d8c26c068797716a88b27ac554fe6c44dfce7092f35cab224bfe0e889d0a5a63",
+      "blobs": 34,
+      "bytes": 315795,
+      "snapshot": "9cd3389d70a95ed8041a6bdf5ed50aa78edade932ec4c5100977b1f2c0a36e7e",
+      "testPaths": 10,
+      "assessment": {
+        "local-backup": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "local-backup": "partial"
+      },
+      "additionalChecks": {
+        "local-backup": "local-refs"
+      }
+    },
+    "drmikecrowe/git-worktree-organize": {
+      "entry": "src/cli.ts",
+      "clients": [
+        "git"
+      ],
+      "profile": "transfer",
+      "groups": {
+        "a": [
+          "detect",
+          "migrate",
+          "recover"
+        ],
+        "c": [
+          "version-check"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "2eb18d81bd2f673a1a225da1c451645da10ee9704ffa9388b6e66561ae272d22",
+      "blobs": 41,
+      "bytes": 320100,
+      "snapshot": "c83024e6c5d34979c2c313975ec9eaa84ad77d900a45ea3abb82825a66340619",
+      "testPaths": 11,
+      "routes": {
+        "version-check": "versions"
+      },
+      "assessment": {
+        "detect": [
+          "existing",
+          "shared-scoped"
+        ],
+        "migrate": [
+          "existing",
+          "shared-scoped"
+        ],
+        "recover": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "detect": "partial",
+        "migrate": "partial",
+        "recover": "partial"
+      },
+      "additionalChecks": {
+        "detect": "local-refs",
+        "migrate": "local-refs",
+        "recover": "local-refs"
+      }
+    },
+    "twpayne/chezmoi": {
+      "entry": "internal/cmd/cmd.go",
+      "clients": [
+        "dotfiles"
+      ],
+      "profile": "chezmoi",
+      "groups": {
+        "p": [
+          "apply-plain-export",
+          "verify"
+        ],
+        "s": [
+          "live-home-apply",
+          "templates",
+          "external-sources"
+        ],
+        "n": [
+          "diff",
+          "status",
+          "archive"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "5b0648ac53481415f7f2b424e0fcd0d32b939adf3a2b8ffe220498d5e090d556",
+      "blobs": 1053,
+      "bytes": 5443562,
+      "snapshot": "6bbd08f2e7452513f8bbb64ddd64c0d8c1d0324858903751e009f90bb561d5aa",
+      "testPaths": 96,
+      "adapter": "drill.nativeChezmoi=true on plain exported dotfiles",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "recovery-tools28/chezmoi.exe",
+        "sha256": "a8d3e6e17f453d57bc85009769851c247f1da4f8fd724265947fcade23c1739e"
+      },
+      "routes": {
+        "diff": "chezmoi",
+        "status": "chezmoi",
+        "archive": "chezmoi"
+      },
+      "assessment": {
+        "apply-plain-export": [
+          "existing",
+          "native-scoped"
+        ],
+        "verify": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "apply-plain-export": "partial",
+        "verify": "partial"
+      },
+      "additionalChecks": {
+        "apply-plain-export": "chezmoi-tree",
+        "verify": "chezmoi-tree"
+      }
+    },
+    "jdx/mise": {
+      "entry": "src/main.rs",
+      "clients": [
+        "toolchain"
+      ],
+      "profile": "drill",
+      "groups": {
+        "a": [
+          "pinned-toml"
+        ],
+        "s": [
+          "install",
+          "trust",
+          "execute"
+        ],
+        "c": [
+          "tool-discovery"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "1c12ae24db28b19a5d71b1470eb3d5bcd5209f9350c277e69289b48d0157dff5",
+      "blobs": 7082,
+      "bytes": 95549166,
+      "snapshot": "aaa54cee03fbbf2a73da35d8fd068b90d83c6144956ad7e0ddd293c7316e035d",
+      "testPaths": 2576,
+      "routes": {
+        "tool-discovery": "versions"
+      },
+      "assessment": {
+        "pinned-toml": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "pinned-toml": "partial"
+      },
+      "additionalChecks": {
+        "pinned-toml": "mise-export"
+      }
+    },
+    "microsoft/winget-cli": {
+      "entry": "src/AppInstallerCLI/main.cpp",
+      "clients": [
+        "winget"
+      ],
+      "profile": "drill",
+      "groups": {
+        "a": [
+          "export-reader"
+        ],
+        "s": [
+          "install",
+          "upgrade",
+          "import",
+          "remove"
+        ],
+        "n": [
+          "version",
+          "import-help",
+          "export-help"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "6116ca6be21a32950906ce93ed9da1f0507d71d56a7e7cb5934d7e82d3277bb3",
+      "blobs": 2952,
+      "bytes": 31494022,
+      "snapshot": "a82919d5b840e0c7c770a68476d8e02079f2fc1553acbc97869a990c47a57ad4",
+      "testPaths": 69,
+      "routes": {
+        "version": "winget",
+        "import-help": "winget",
+        "export-help": "winget"
+      },
+      "assessment": {
+        "export-reader": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "export-reader": "partial"
+      },
+      "additionalChecks": {
+        "export-reader": "winget-export"
+      }
+    },
+    "xhluca/session-migrate": {
+      "entry": "src/session_migrate/cli.py",
+      "clients": [
+        "codex",
+        "claude",
+        "format-codecs"
+      ],
+      "profile": "formats",
+      "groups": {
+        "p": [
+          "load_session",
+          "convert_session",
+          "artifact-write",
+          "artifact-read",
+          "inspect"
+        ],
+        "s": [
+          "installation"
+        ],
+        "c": [
+          "list",
+          "show",
+          "add",
+          "roots"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "9888c013f2750b2a313e17714bb163aa225d0a282730774abd60ddfb25b8fdaf",
+      "blobs": 343,
+      "bytes": 150204023,
+      "snapshot": "57e9e72d6104d65e4808759e3cdadcfe11b6b26864979e33e1fe286506ae01ea",
+      "testPaths": 161,
+      "adapter": "session-migrate",
+      "verifiedOS": [
+        "Windows",
+        "Linux (WSL)"
+      ],
+      "runtime": {
+        "kind": "package",
+        "folder": "session-migrate",
+        "sha256": "d96d57b66740ffe3027cb3486b344d488c3a74a4d6b7bffe3f344e9df17b2da1"
+      },
+      "reads": {
+        "inspect": {
+          "operation": "session-inspect",
+          "entry": "session_migrate/inspection.py#inspect_session",
+          "effect": "record, tool call and result counts",
+          "positive": null,
+          "negative": null,
+          "limit": "Codex and Claude JSONL exports only. No catalog, auto-discovery or registered roots.",
+          "receipts": [
+            "c85930c3946727db5b946c2e50aaea67ff0cb0e2748b22b92f1e8ab5e7638fd2",
+            "71abecde4b984be256e6b2346b56e283b42e81b83bd05e4a39cb77903bb72a0c"
+          ]
+        }
+      },
+      "routes": {
+        "list": "list",
+        "roots": "registered",
+        "show": "history",
+        "add": "registered"
+      },
+      "additionalChecks": {
+        "convert_session": "format-roundtrip",
+        "artifact-read": "format-roundtrip",
+        "artifact-write": "format-roundtrip",
+        "load_session": "readback-clients",
+        "inspect": "readback-clients"
+      },
+      "assessment": {
+        "load_session": [
+          "existing",
+          "native-scoped"
+        ],
+        "convert_session": [
+          "existing",
+          "native-scoped"
+        ],
+        "artifact-write": [
+          "existing",
+          "native-scoped"
+        ],
+        "artifact-read": [
+          "existing",
+          "native-scoped"
+        ],
+        "inspect": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "load_session": "partial",
+        "convert_session": "partial",
+        "artifact-write": "partial",
+        "artifact-read": "partial",
+        "inspect": "partial"
+      }
+    },
+    "mkiiim/session-migrate": {
+      "entry": "codex/bundle.sh",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "continuity",
+      "groups": {
+        "l": [
+          "codex-bundle",
+          "claude-bundle",
+          "rewrite"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "53e023a3da2ff8946d4ac35024fd8042f0aad6890b3d25b00b356067ccea8f8a",
+      "blobs": 14,
+      "bytes": 134599,
+      "snapshot": "0d903bd67472adc819c16b752382dba0043a178dd3bdd36fd62ce90fd728a368",
+      "testPaths": 0
+    },
+    "ahmojo/codex-claude-transfer": {
+      "entry": "cmd/cct/main.go",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "transcript",
+      "groups": {
+        "a": [
+          "export",
+          "import",
+          "inspect"
+        ],
+        "c": [
+          "group-and-task-binding"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "e0627776e41d7d2c199e0113c13c3026b703b844d83b3e87aeab84db1ed9f78b",
+      "blobs": 263,
+      "bytes": 14629160,
+      "snapshot": "ce99e1c52ab943397872b0cc83811bb2489937c48a6258d166ace181c2df3958",
+      "testPaths": 95,
+      "routes": {
+        "group-and-task-binding": "exchange"
+      },
+      "nativeComparisons": {
+        "export": "bridge-review",
+        "import": "bridge-review",
+        "inspect": "bridge-review"
+      },
+      "assessment": {
+        "export": [
+          "existing",
+          "shared-scoped"
+        ],
+        "import": [
+          "existing",
+          "shared-scoped"
+        ],
+        "inspect": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "export": "partial",
+        "import": "partial",
+        "inspect": "partial"
+      },
+      "additionalChecks": {
+        "export": "retained-context",
+        "import": "retained-context",
+        "inspect": "retained-context"
+      }
+    },
+    "roeehrl/hopsesh": {
+      "entry": "internal/ui/cli/handoff.go",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "continuity",
+      "groups": {
+        "a": [
+          "handoff-preview"
+        ],
+        "t": [
+          "machine-resume"
+        ],
+        "s": [
+          "remote-control"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "12fb31f8751bf8a75a337e3e809c0db19d5aae65df2551fba3750661e47b7262",
+      "blobs": 1558,
+      "bytes": 24472341,
+      "snapshot": "56e143c808fa5ba32ccb945bffeb1f53fa0ca3ef3bf711c156dbda5af3faec8f",
+      "testPaths": 503,
+      "assessment": {
+        "machine-resume": [
+          "conditional",
+          "blocked"
+        ],
+        "handoff-preview": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "prerequisites": {
+        "machine-resume": "No approved second host, transport or remote client identity. A local handoff cannot prove machine resume.",
+        "remote-control": "No authority to control a remote client or its account."
+      },
+      "previousCoverage": {
+        "handoff-preview": "partial"
+      },
+      "operational": {
+        "handoff-preview": "verified-handoff-preview"
+      }
+    },
+    "openai/codex-plugin-cc": {
+      "entry": "plugins/codex/.claude-plugin/plugin.json",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "continuity",
+      "groups": {
+        "s": [
+          "plugin-install",
+          "account-auth",
+          "delegation"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "83fbde97c5c4f1688016fd8285837bc9eeebd76c981d0ebb98e374996aba953d",
+      "blobs": 63,
+      "bytes": 383220,
+      "snapshot": "11b4c24c99e21d278f33ae546f93357db67a53599966e822362bd7db9bc5c2e5",
+      "testPaths": 10
+    },
+    "restic/restic": {
+      "entry": "cmd/restic/cmd_backup.go",
+      "clients": [
+        "filesystem"
+      ],
+      "profile": "restic",
+      "groups": {
+        "p": [
+          "init",
+          "backup",
+          "check-read-data",
+          "restore-verify"
+        ],
+        "s": [
+          "prune",
+          "forget",
+          "remote-repository"
+        ],
+        "n": [
+          "snapshots",
+          "diff",
+          "stats",
+          "ls",
+          "find"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "4a4ed62df58bc2a4723445940c60f89e5c264702444317e9dcc2dc2f0009f381",
+      "blobs": 1431,
+      "bytes": 27651403,
+      "snapshot": "8a8600566d834951399143dd7c52c5816febb3af7d09cc52fad1d13c505d8012",
+      "testPaths": 239,
+      "adapter": "scripts/rebuild.py recovery-snapshot, recovery-verify, recovery-extract",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "recovery-tools28/restic.exe",
+        "sha256": "41057e599c8de776d8496c013fbf41153592393711a9fb088cecff1d52f28e7c"
+      },
+      "routes": {
+        "snapshots": "restic",
+        "diff": "restic",
+        "stats": "restic",
+        "ls": "restic",
+        "find": "restic"
+      },
+      "additionalChecks": {
+        "check-read-data": "restic-objects",
+        "init": "files-restic",
+        "backup": "files-restic",
+        "restore-verify": "files-restic"
+      },
+      "operations": {
+        "init": "restic-snapshot",
+        "backup": "restic-snapshot",
+        "check-read-data": "restic-verify"
+      },
+      "assessment": {
+        "init": [
+          "existing",
+          "native-scoped"
+        ],
+        "backup": [
+          "existing",
+          "native-scoped"
+        ],
+        "check-read-data": [
+          "existing",
+          "native-scoped"
+        ],
+        "restore-verify": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "init": "partial",
+        "backup": "partial",
+        "check-read-data": "partial",
+        "restore-verify": "partial"
+      }
+    },
+    "kopia/kopia": {
+      "entry": "cli/app.go",
+      "clients": [
+        "filesystem"
+      ],
+      "profile": "kopia",
+      "groups": {
+        "p": [
+          "filesystem-create",
+          "snapshot-create",
+          "snapshot-verify",
+          "snapshot-restore"
+        ],
+        "s": [
+          "policy-change",
+          "server-start",
+          "remote-connect"
+        ],
+        "n": [
+          "snapshot-list",
+          "diff"
+        ]
+      },
+      "root": "originalRoot",
+      "tree": "1f9582cabc9890291d1d035928e83706cf8c27f8628d014d3f7cbb983f94b68f",
+      "blobs": 1281,
+      "bytes": 7900563,
+      "snapshot": "e87700a35af8987bbb5523392115117191c625b5c0ea3e6ae8520cc37191569a",
+      "testPaths": 416,
+      "adapter": "scripts/rebuild.py recovery-snapshot, recovery-verify, recovery-extract",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "binary",
+        "file": "recovery-tools28/kopia.exe",
+        "sha256": "ecd537d4f95f2f6bad077be765af44342e13c7ad5029f91101e6e8246653368c"
+      },
+      "routes": {
+        "snapshot-list": "kopia",
+        "diff": "kopia"
+      },
+      "additionalChecks": {
+        "snapshot-verify": "kopia-objects",
+        "filesystem-create": "files-kopia",
+        "snapshot-create": "files-kopia",
+        "snapshot-restore": "files-kopia"
+      },
+      "operations": {
+        "filesystem-create": "kopia-snapshot",
+        "snapshot-create": "kopia-snapshot",
+        "snapshot-verify": "kopia-verify"
+      },
+      "assessment": {
+        "filesystem-create": [
+          "existing",
+          "native-scoped"
+        ],
+        "snapshot-create": [
+          "existing",
+          "native-scoped"
+        ],
+        "snapshot-verify": [
+          "existing",
+          "native-scoped"
+        ],
+        "snapshot-restore": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "filesystem-create": "partial",
+        "snapshot-create": "partial",
+        "snapshot-verify": "partial",
+        "snapshot-restore": "partial"
+      }
+    },
+    "xlogix/thread-project-linker-skill": {
+      "entry": "scripts/reassign_thread.py",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "p": [
+          "linker-check"
+        ],
+        "s": [
+          "link-write"
+        ]
+      },
+      "root": "originalAdditionalRoot",
+      "tree": "ab03207af79c75030c4836466fa542fc0c6ebbf6c39e62f43cd618831955ac58",
+      "blobs": 6,
+      "bytes": 22335,
+      "snapshot": "8d691c4208b3223e277a9e67aae8c256ba82619ac262f7b235215290b3e69087",
+      "testPaths": 0,
+      "adapter": [
+        "linker-check"
+      ],
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "repair",
+        "adapter": "xlogix--thread-project-linker-skill",
+        "sha256": "e2748c399dac256e5b8b9ef7c01012034e3df91cb0bd222503ca51e3408b1dae"
+      },
+      "assessment": {
+        "linker-check": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "linker-check": "partial"
+      },
+      "additionalChecks": {
+        "linker-check": "codex-diagnosis"
+      }
+    },
+    "ColinKiiim/codex-session-migration-skill": {
+      "entry": "skills/codex-session-migration/scripts/rewrite_cwd.py",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "l": [
+          "rewrite_cwd",
+          "thread-selection"
+        ]
+      },
+      "root": "originalAdditionalRoot",
+      "tree": "8f1611faa9b8cb2e7ea6e8a83fb6e33fe095c8cf5fbfbf7bec0a48d8762a5e3e",
+      "blobs": 45,
+      "bytes": 274450,
+      "snapshot": "1237860571924de88bff3b0ddbdda0164f98f72d3a4df85a3cc6338a473c8c53",
+      "testPaths": 2
+    },
+    "huima5602-collab/codex-windows-data-migration-skill": {
+      "entry": "scripts/Test-MigrationPlan.ps1",
+      "clients": [
+        "codex"
+      ],
+      "profile": "codex",
+      "groups": {
+        "p": [
+          "capacity-check"
+        ],
+        "s": [
+          "live-data-move"
+        ]
+      },
+      "root": "originalAdditionalRoot",
+      "tree": "1a7d9fcc405a47739982db80debb578fcd6d88b51c0b6ba3adf1faed32bd76f3",
+      "blobs": 11,
+      "bytes": 52511,
+      "snapshot": "2a20c65b26806acb8e87c240310b36c3fe40577b2a2cc8f4c763c32e1be0a058",
+      "testPaths": 1,
+      "adapter": [
+        "capacity-check"
+      ],
+      "verifiedOS": [
+        "Windows"
+      ],
+      "runtime": {
+        "kind": "repair",
+        "adapter": "huima5602-collab--codex-windows-data-migration-skill",
+        "sha256": "fb965caaa0f520d435eeb3f3d0ec6c0ec2d36e80a242030c110c8c780e28b763"
+      },
+      "assessment": {
+        "capacity-check": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "capacity-check": "partial"
+      },
+      "additionalChecks": {
+        "capacity-check": "codex-diagnosis"
+      }
+    },
+    "tomimor/skills": {
+      "entry": "skills/git-worktrees/SKILL.md",
+      "clients": [
+        "git"
+      ],
+      "profile": "transfer",
+      "groups": {
+        "a": [
+          "worktree-parity"
+        ],
+        "t": [
+          "unrelated-skills"
+        ]
+      },
+      "root": "originalAdditionalRoot",
+      "tree": "4b5d862082423ff41cc3e7af7e2b94ec57ad7a2b934ef8013b34b1e125384d53",
+      "blobs": 184,
+      "bytes": 2041805,
+      "snapshot": "930be7dca36e7c9e5a4e0d65cdc7247569abc3cb36c6c1b0cc9d21739fa961b9",
+      "testPaths": 1,
+      "assessment": {
+        "unrelated-skills": [
+          "secondary",
+          "no-additional-value"
+        ],
+        "worktree-parity": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "prerequisites": {
+        "unrelated-skills": "Unrelated skill set has no identified migration consumer."
+      },
+      "additionalChecks": {
+        "worktree-parity": "worktree-details"
+      },
+      "previousCoverage": {
+        "worktree-parity": "partial"
+      }
+    },
+    "git/git": {
+      "entry": "git",
+      "clients": [
+        "git"
+      ],
+      "profile": "transfer",
+      "groups": {
+        "p": [
+          "worktree-list",
+          "branch-read",
+          "refs-read",
+          "bundle-create",
+          "bundle-verify",
+          "bundle-unbundle",
+          "stash-recovery"
+        ],
+        "s": [
+          "push",
+          "force-update"
+        ]
+      },
+      "adapter": "transfer.py and drill.py",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "additionalChecks": {
+        "worktree-list": "worktree-details",
+        "branch-read": "worktree-details",
+        "stash-recovery": "stash-trees",
+        "refs-read": "local-refs",
+        "bundle-create": "local-refs",
+        "bundle-verify": "local-refs",
+        "bundle-unbundle": "local-refs"
+      },
+      "operations": {
+        "bundle-create": "git-drill",
+        "bundle-verify": "git-drill",
+        "bundle-unbundle": "git-drill",
+        "stash-recovery": "git-stash"
+      },
+      "assessment": {
+        "worktree-list": [
+          "existing",
+          "native-scoped"
+        ],
+        "branch-read": [
+          "existing",
+          "native-scoped"
+        ],
+        "refs-read": [
+          "existing",
+          "native-scoped"
+        ],
+        "bundle-create": [
+          "existing",
+          "native-scoped"
+        ],
+        "bundle-verify": [
+          "existing",
+          "native-scoped"
+        ],
+        "bundle-unbundle": [
+          "existing",
+          "native-scoped"
+        ],
+        "stash-recovery": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "worktree-list": "partial",
+        "branch-read": "partial",
+        "refs-read": "partial",
+        "bundle-create": "partial",
+        "bundle-verify": "partial",
+        "bundle-unbundle": "partial",
+        "stash-recovery": "partial"
+      }
+    },
+    "git-lfs/git-lfs": {
+      "entry": "git-lfs",
+      "clients": [
+        "git"
+      ],
+      "profile": "transfer",
+      "groups": {
+        "s": [
+          "fetch",
+          "push"
+        ],
+        "n": [
+          "fsck-objects"
+        ]
+      },
+      "verifiedOS": [
+        "Windows"
+      ],
+      "routes": {
+        "fsck-objects": "lfs"
+      }
+    },
+    "SQLite": {
+      "entry": "sqlite3",
+      "clients": [
+        "codex",
+        "claude"
+      ],
+      "profile": "drill",
+      "groups": {
+        "p": [
+          "backup",
+          "integrity-check",
+          "wal-restore"
+        ],
+        "s": [
+          "live-database-replacement"
+        ]
+      },
+      "adapter": "resources._database, drill._exports",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "enhancement": "Full integrity_check, metadata, WAL backup and commit/rollback after independent reopen on a disposable copy.",
+      "additionalChecks": {
+        "integrity-check": "snapshot-consistency",
+        "backup": "sqlite-rows",
+        "wal-restore": "sqlite-rows"
+      },
+      "assessment": {
+        "backup": [
+          "existing",
+          "native-scoped"
+        ],
+        "integrity-check": [
+          "existing",
+          "native-scoped"
+        ],
+        "wal-restore": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "backup": "partial",
+        "integrity-check": "partial",
+        "wal-restore": "partial"
+      }
+    },
+    "PostgreSQL": {
+      "entry": "pg_dump",
+      "clients": [
+        "postgresql"
+      ],
+      "profile": "postgres",
+      "groups": {
+        "p": [
+          "custom-export",
+          "catalogue-check",
+          "isolated-restore"
+        ],
+        "s": [
+          "production-restore"
+        ]
+      },
+      "adapter": "drill.profile.postgresql and test_rebuild.py",
+      "verifiedOS": [
+        "Windows"
+      ],
+      "enhancement": "Verify the bound archive hash, catalogue and compressed payload before an isolated drill.",
+      "assessment": {
+        "catalogue-check": [
+          "existing",
+          "native-scoped"
+        ],
+        "custom-export": [
+          "existing",
+          "native-scoped"
+        ],
+        "isolated-restore": [
+          "existing",
+          "native-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "catalogue-check": "partial",
+        "custom-export": "partial",
+        "isolated-restore": "partial"
+      },
+      "additionalChecks": {
+        "catalogue-check": "pg-objects"
+      },
+      "operational": {
+        "custom-export": "verified-custom-export",
+        "isolated-restore": "verified-isolated-restore"
+      }
+    },
+    "WSL Ubuntu-24.04": {
+      "entry": "wsl",
+      "clients": [
+        "linux"
+      ],
+      "profile": "environment",
+      "groups": {
+        "s": [
+          "distro-replacement"
+        ],
+        "a": [
+          "tar-readback"
+        ]
+      },
+      "verifiedOS": [
+        "Linux (WSL)"
+      ],
+      "versionScope": "offline tar content readback via drill and environment, no distribution import",
+      "assessment": {
+        "tar-readback": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "previousCoverage": {
+        "tar-readback": "partial"
+      }
+    },
+    "Docker / Podman": {
+      "entry": "OCI-archive",
+      "clients": [
+        "containers"
+      ],
+      "profile": "environment",
+      "groups": {
+        "a": [
+          "image-index-validation"
+        ],
+        "t": [
+          "container-start"
+        ]
+      },
+      "versionScope": "no installed package",
+      "assessment": {
+        "container-start": [
+          "conditional",
+          "blocked"
+        ],
+        "image-index-validation": [
+          "existing",
+          "shared-scoped"
+        ]
+      },
+      "prerequisites": {
+        "container-start": "The standalone package verifies archives only. No container launch adapter or execution approval is included.",
+        "image-index-validation": "Static verification of bound layers on request; no daemon or container execution."
+      },
+      "additionalChecks": {
+        "image-index-validation": "image-archive"
+      },
+      "operations": {
+        "image-index-validation": "image-static"
+      },
+      "previousCoverage": {
+        "image-index-validation": "partial"
+      }
+    },
+    "mjacobs/agy-reader": {
+      "entry": "cmd/agy-reader",
+      "clients": [
+        "antigravity"
+      ],
+      "profile": "none",
+      "groups": {
+        "s": [
+          "profile-access",
+          "mcp"
+        ],
+        "c": [
+          "catalogue"
+        ]
+      },
+      "root": "originalResearchRoot",
+      "revision": "ff8cf0ba9f085ab2923b88f8c87c722e01a140a4",
+      "license": "MIT",
+      "licenseSha256": "c0fbaecc357e7b30835fd8b7b65413c70e828443ab865957f50b4b7ca6d2af95",
+      "tree": "d5c604b4118834347d4cabfa2851f6a4d4dd5d139644e9de7b71fef8c3da35a7",
+      "limit": "Metadata only. No private profile access, installation, collection or execution.",
+      "routes": {
+        "catalogue": "trajectory"
+      }
+    },
+    "seanthegeek/doubleagent": {
+      "entry": "cmd/doubleagent",
+      "clients": [
+        "multi-client"
+      ],
+      "profile": "none",
+      "groups": {
+        "s": [
+          "incident-response",
+          "collection"
+        ]
+      },
+      "root": "originalResearchRoot",
+      "revision": "1320ee3407392681c0a70c195d6dd56b0b697c72",
+      "license": "Apache-2.0",
+      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "tree": "6c30db184d10a77c7fcb70a8fd4d2a4bb0e9e1c3031b5c02a97ff9e083fa864b",
+      "limit": "Metadata only. No private profile access, installation, collection or execution."
+    }
+  },
+  "coverage": {
+    "version": "3.3.0",
+    "default": {
+      "p": "partial",
+      "a": "partial",
+      "c": "shared-scoped",
+      "n": "native-scoped",
+      "t": "open",
+      "u": "partial"
+    },
+    "counts": {
+      "native-scoped": 105,
+      "shared-scoped": 134,
+      "partial": 1,
+      "blocked": 4,
+      "no-additional-value": 1
+    },
+    "scope": "Within stated feature boundaries only. No whole-program parity. Per-source assessment overrides the default.",
+    "baseline": "2.6.1"
+  },
+  "distribution": {
+    "scope": "Group mappings. Five actions overlap between the standalone and optional sets.",
+    "standalone": {
+      "groups": 64,
+      "actions": 11
+    },
+    "optional": {
+      "groups": 175,
+      "actions": 29
+    },
+    "distinctActions": 35,
+    "otherGroups": {
+      "partial": 1,
+      "blocked": 4,
+      "excluded": 1
+    },
+    "inventoryTest": "tests/test_catalog_rc4.py#test_route_inventory",
+    "evidence": "Positive and negative controls are test file and method names. Null means no packaged witness. Inventory checks verify routing only. OS and coverage fields describe historical assessments, not execution on this host."
+  }
+}

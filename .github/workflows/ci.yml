@@ -1,0 +1,95 @@
+name: Portable release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      archive_sha256:
+        description: Expected SHA-256 of the locally built release ZIP
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portable-release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  extracted:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        python: ['3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      EXPECTED_ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: hub
+      - name: Require Git and Git LFS on the runner
+        shell: bash
+        run: |
+          set -eu
+          git --version
+          git lfs version
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+      - name: Prepare isolated, hash-checked wheels for the encrypted transfer exercise
+        shell: python -I -S -B {0}
+        run: |
+          import os, subprocess, sys, tempfile, venv
+          from pathlib import Path
+          lab = Path(tempfile.mkdtemp(dir=os.environ["RUNNER_TEMP"]))
+          env = lab / "exchange"
+          venv.create(env, with_pip=True)
+          python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+          wheels = lab / "requirements.txt"
+          # CPython 3.12 and 3.13 x64 on Ubuntu 24.04 and Windows Server 2022.
+          wheels.write_text(
+              "cryptography==51.0.1 "
+              "--hash=sha256:17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54 "
+              "--hash=sha256:4cff43c6fde29acf0466adca952a9be5832e08fc4486d2e2bc500578b15c4854\n"
+              "cffi==2.1.1 "
+              "--hash=sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf "
+              "--hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2 "
+              "--hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d "
+              "--hash=sha256:f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a\n"
+              "pycparser==3.12 --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e\n",
+              encoding="ascii")
+          subprocess.run([python, "-I", "-B", "-m", "pip", "--isolated", "--disable-pip-version-check",
+                          "install", "--no-cache-dir", "--only-binary=:all:", "--require-hashes",
+                          "--index-url", "https://pypi.org/simple", "-r", wheels], check=True)
+          # Exercise the same -S parent and site-enabled child as the extracted suite.
+          probe = (
+              "import importlib.util, subprocess, sys\n"
+              "assert importlib.util.find_spec('cryptography') is None\n"
+              "subprocess.run([sys.executable, '-I', '-B', '-c', sys.argv[1]], check=True)"
+          )
+          child = (
+              "import sys; assert sys.prefix != sys.base_prefix; "
+              "from cryptography.hazmat.primitives.ciphers.aead import AESGCM"
+          )
+          subprocess.run([python, "-I", "-S", "-B", "-c", probe, child], check=True)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              print(f"CI_PYTHON={python}", file=output)
+      - name: Verify checkout, rebuilt ZIP, installation and recovery
+        working-directory: hub
+        shell: python -I -S -B {0}
+        run: |
+          import os, subprocess, sys
+          # Exercise both Linux permission masks across the two Python jobs.
+          if os.name == "posix":
+              os.umask(0o022 if sys.version_info[:2] == (3, 12) else 0o077)
+          subprocess.run([os.environ["CI_PYTHON"], "-I", "-S", "-B",
+                          "tests/test_portable_ci.py", "--release-ci"], check=True)
