@@ -1,6 +1,6 @@
 # Universal Migration MegaHub
 
-![A gold winged serpent dragon connects blue data boxes during workspace migration.](assets/hero.png)
+[![A gold winged serpent dragon connects blue data boxes during workspace migration.](assets/hero.png)](https://thomas-duringer.com/)
 
 **3.4.0-rc.6** · Windows / Linux x64 · CPython 3.12 / 3.13 · [MIT](LICENSE) · [CI](https://github.com/xardas180293-sudo/codex-claude-universal-git-migrator/actions/workflows/ci.yml)
 
@@ -157,7 +157,7 @@ The [catalogue](FUNCTIONS.json) maps **64 base groups to 11 actions** and **175 
 
 **[Thomas Duringer](https://thomas-duringer.com/)** · Senior IAM Engineer
 
-Creator of Universal Migration MegaHub · **Draconis Labs**
+Creator of Universal Migration MegaHub · **[Draconis Labs](https://thomas-duringer.com/)**
 
 [Website](https://thomas-duringer.com/)
 

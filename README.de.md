@@ -1,6 +1,6 @@
 # Universal Migration MegaHub
 
-![Ein goldener geflügelter Schlangendrache verbindet blaue Datenboxen für die Projektmigration.](assets/hero.de.png)
+[![Ein goldener geflügelter Schlangendrache verbindet blaue Datenboxen für die Projektmigration.](assets/hero.de.png)](https://thomas-duringer.com/)
 
 **3.4.0-rc.6** · Windows / Linux x64 · CPython 3.12 / 3.13 · [MIT](LICENSE) · [CI](https://github.com/xardas180293-sudo/codex-claude-universal-git-migrator/actions/workflows/ci.yml)
 
@@ -157,7 +157,7 @@ Der [Katalog](FUNCTIONS.json) ordnet **64 Basisgruppen 11 Aktionen** und **175 o
 
 **[Thomas Duringer](https://thomas-duringer.com/)** · Senior IAM Engineer
 
-Entwickler des Universal Migration MegaHub · **Draconis Labs**
+Entwickler des Universal Migration MegaHub · **[Draconis Labs](https://thomas-duringer.com/)**
 
 [Website](https://thomas-duringer.com/)
 
