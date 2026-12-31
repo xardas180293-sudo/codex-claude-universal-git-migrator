@@ -114,7 +114,7 @@ def _static_svg(body):
 
 
 # Only these reviewed raster originals are part of the public distribution.
-_MEDIA = {'assets/architecture.png': '7f67e4fe0932410e19a5826af945a7f70a49b72018e27f21123935e36b19a55f', 'assets/demo.gif': 'c8726fe23204a1bc31ac51e88f6a1fdfdb4291846f4f3bd640eae0ec6b592613', 'assets/hero.de.png': 'ca20073bc433f098468a327049d1006f54e60870255843df92142b29c9c30e22', 'assets/hero.png': '7b217759551b08ad14fa689ca3c3760c1c58679cc31793a32ab01e04b5c684d7', 'assets/steps.de.png': '7a8bfcc07d3d0ee9cc36bcf9a977e6e0b77f27914801b11877d8b81e184e35c1', 'assets/steps.png': '48beddc1f3f84d16cc038f43d420a3ed68c1d658ea8ac6a1156402de4b1e57a7'}
+_MEDIA = {'assets/architecture.png': '54254691a9b2eca758e3b582080ce266b178f0e0e460e45594d3ff0c3111ce09', 'assets/demo.gif': 'c8726fe23204a1bc31ac51e88f6a1fdfdb4291846f4f3bd640eae0ec6b592613', 'assets/hero.de.png': 'ca20073bc433f098468a327049d1006f54e60870255843df92142b29c9c30e22', 'assets/hero.png': '7b217759551b08ad14fa689ca3c3760c1c58679cc31793a32ab01e04b5c684d7', 'assets/steps.de.png': '7a8bfcc07d3d0ee9cc36bcf9a977e6e0b77f27914801b11877d8b81e184e35c1', 'assets/steps.png': '48beddc1f3f84d16cc038f43d420a3ed68c1d658ea8ac6a1156402de4b1e57a7'}
 
 def validate_public_files(files):
     for name in portable_layout.STANDALONE_DOCUMENTS:
